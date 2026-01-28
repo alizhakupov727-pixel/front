@@ -32,6 +32,12 @@
     font-display: swap;
   }
 }
+.font-enthalpy {
+  font-family: 'Enthalpy 298', sans-serif !important;
+}
+
+
+
 @keyframes infinite-scroll {
   from {
     transform: translateX(0);
@@ -41,29 +47,24 @@
   }
 }
 
-.animate-infinite-scroll {
-  animation: infinite-scroll 60s linear infinite;
-}
-
-.animate-infinite-scroll:hover {
-  animation-play-state: paused;
-}
-
+.animate-infinite-scroll,
 .animate-reviews {
   display: flex;
   width: max-content;
-  animation: infinite-scroll 25s linear infinite; /* Тут 25 секунд — это быстро */
-}
-
-.animate-reviews:hover {
-  animation-play-state: paused;
+  animation: infinite-scroll 60s linear infinite;
 }
 
 .reviews-overflow-container {
   overflow: hidden;
   width: 100%;
 }
+.carousel-overflow-container:hover .animate-infinite-scroll {
+  animation-play-state: paused;
+}
 
+.reviews-overflow-container:hover .animate-reviews {
+  animation-play-state: paused;
+}
 
 @layer utilities {
   .font-enthalpy {
@@ -88,4 +89,8 @@
     background: #7B2CBF;
     border-radius: 10px;
   }
+}
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
 }

@@ -1,62 +1,61 @@
-  import React from 'react';
+import { Star } from "lucide-react";
 
-  // === ДАННЫЕ ===
-  const card = [
+const card = [
     { 
       iconImg: '/icons/GitPullRequest.svg',
       title: 'Публикация вакансий и источники',
-      text: 'Публикация вакансий и источники: интеграции с HeadHunter / LinkedIn — кандидаты автоматически попадают в систему, вакансии можно размещать на внешних площадках.',
+      text: 'Публикация вакансий и источники: интеграции с HeadHunter / LinkedIn — кандидаты автоматически попадают в систему, вакансии можно размещать на внешних площадках.',
       img: '/images/unsplash_uIH_I26YOjU.png'
     },
     { 
       iconImg: '/icons/Button.svg',
       title: 'Подбор и рекрутмент',
-      text: 'Подбор и рекрутмент (CRM): сбор кандидатов в единую воронку, работа со статусами, комментариями и задачами по кандидатам.'
+      text: 'Подбор и рекрутмент (CRM): сбор кандидатов в единую воронку, работа со статусами, комментариями и задачами по кандидатам.'
     },
     { 
       iconImg: '/icons/Cor.svg',
       title: 'Карьерная страница компании',
-      text: 'Карьерная страница компании: создание сайта компании/вакансий для прямого отклика кандидатов и собственного потока заявок.'
+      text: 'Карьерная страница компании: создание сайта компании/вакансий для прямого отклика кандидатов и собственного потока заявок.'
     },
     { 
       iconImg: '/icons/vbn.svg',
       title: 'Онбординг и адаптация',
-      text: 'Онбординг и адаптация: чек-листы, задачи, роли, контроль прохождения испытательного срока и прогресса новичка.'
+      text: 'Онбординг и адаптация: чек-листы, задачи, роли, контроль прохождения испытательного срока и прогресса новичка.'
     },
     { 
       iconImg: '/icons/asd.svg',
       title: 'Оценка 360',
-      text: 'Оценка 360: сбор обратной связи, отчёты по компетенциям, динамика развития и зоны роста по сотрудникам/командам.'
+      text: 'Оценка 360: сбор обратной связи, отчёты по компетенциям, динамика развития и зоны роста по сотрудникам/командам.'
     },
     { 
       iconImg: '/icons/MessageSquare.svg',
       title: '1:1 и Performance review',
-      text: '1:1 и Performance review: регулярные встречи руководителя и сотрудника, фиксация договорённостей, итоговые ревью по периодам.'
+      text: '1:1 и Performance review: регулярные встречи руководителя и сотрудника, фиксация договорённостей, итоговые ревью по периодам.'
     },
     { 
       iconImg: '/icons/qwe.svg',
       title: 'Компетенции и матрицы навыков',
-      text: 'Компетенции и матрицы навыков: настройка компетенций по ролям, оценка “как есть” и план развития “как нужно”.'
+      text: 'Компетенции и матрицы навыков: настройка компетенций по ролям, оценка “как есть” и план развития “как нужно”.'
     },
     { 
       iconImg: '/icons/Target.svg',
       title: 'Цели (KPI)',
-      text: 'Цели (KPI): постановка целей сотрудникам и командам, трекинг прогресса, связка целей с развитием и ревью.'
+      text: 'Цели (KPI): постановка целей сотрудникам и командам, трекинг прогресса, связка целей с развитием и ревью.'
     },
     { 
       iconImg: '/icons/BookOpen.svg',
       title: 'Обучение и курсы (LMS)',
-      text: 'Обучение и курсы (LMS): создание внутренних курсов, материалов и тестов, автоматическая проверка и фиксация результатов.'
+      text: 'Обучение и курсы (LMS): создание внутренних курсов, материалов и тестов, автоматическая проверка и фиксация результатов.'
     },
     { 
       iconImg: '/icons/rty.svg',
       title: 'Оргструктура и команда',
-      text: 'Оргструктура и команда: орг-структура компании, роли, команды, зоны ответственности и прозрачность управления.'
+      text: 'Оргструктура и команда: орг-структура компании, роли, команды, зоны ответственности и прозрачность управления.'
     },
     { 
       iconImg: '/icons/uio.svg',
       title: 'Пространство компании',
-      text: 'Пространство компании: единая среда для сотрудников и руководителей — процессы, обучение, цели, оценки, история развития в одном месте.'
+      text: 'Пространство компании: единая среда для сотрудников и руководителей — процессы, обучение, цели, оценки, история развития в одном месте.'
     },
   ];
 
@@ -140,702 +139,635 @@
   // === ССЫЛКА ДЛЯ ПЕРЕХОДА ===
   const AUTH_URL = "https://sso.tal.im/realms/master/protocol/openid-connect/auth?client_id=talim-react-admin&redirect_uri=https%3A%2F%2Ftest-business.tal.im%2Fhome&state=c1096d16-3773-4a4f-b9c5-91f9d7e571e1&response_mode=fragment&response_type=code&scope=openid&nonce=5a84e827-9628-4fe7-adfd-68143a4dc028&code_challenge=nZdhNE2kkJm2tpx0r9C5tzmh1PayySQBTtF2pq1dX-U&code_challenge_method=S256";
 
-  export const Hero = () => {
-    
-    // Функция для редиректа
-    const handleRedirect = () => {
-      window.location.href = AUTH_URL;
-    };
 
-    return (
-      <>
+
+const Hero = () => {
+  const handleRedirect = () => {
+    window.location.href = AUTH_URL;
+  };
+
+  return (
+    <section
+       className="
+    relative w-full overflow-hidden
+    min-h-[420px] md:min-h-[900px]
+  "
+      style={{
+        background:
+          "linear-gradient(45deg, #5706AE 10%, #8265C6 57%, #F0FFF1 100%)",
+      }}
+    >
+      {/* ================= CONTAINER ================= */}
+      <div className="relative max-w-[1440px] mx-auto h-full">
+
+        {/* ================= NAVBAR ================= */}
+        <nav className="relative z-50 h-[64px] md:h-[96px] flex items-center justify-between px-[16px] md:px-[100px]">
+
+
+          <div className="font-ubuntu text-white text-[24px] md:text-[36px] font-extrabold">
+            talim
+          </div>
+
+            <div className="hidden md:flex items-center gap-[20px] font-inter text-[18px] text-white/90">
+            <a href="#" className="hover:text-white transition">О сервисе</a>
+            <a href="#" className="hover:text-white transition">Проблема</a>
+            <a href="#" className="hover:text-white transition">Что получаете</a>
+            <a href="#" className="hover:text-white transition">Отзывы</a>
+
+            <button
+              onClick={handleRedirect}
+              className="ml-[20px] bg-[#9333EA] hover:bg-[#2F2F31] transition px-[39px] py-[9px] rounded-[8px] text-white"
+            >
+              Получить доступ
+            </button>
+          </div>
+
+              <button className="md:hidden text-white">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+
+        </nav>
+
+        {/* ================= CONTENT ================= */}
+          <div className="relative z-20 px-[16px] md:px-[100px] pt-[80px] md:pt-[120px]">
+          <div className="max-w-[650px]">
+            <h1
+            className="
+              font-inter font-bold text-white
+              text-[24px] md:text-[54px]
+              leading-tight
+            "
+          >
+
+              Единая платформа для управления командой
+            </h1>
+
+            <p
+            className="
+              font-inter text-white/90
+              text-[12px] md:text-[18px]
+              mt-4 md:mt-5
+              leading-relaxed
+            "
+          >
+
+              Business.talim — платформа для автоматизации HR-процессов,
+              оценки компетенций, развития сотрудников и обучения команд.
+              Всё, что нужно вашей команде, в одном месте.
+            </p>
+
+            <button
+              onClick={handleRedirect}
+              className="
+              mt-1 md:mt-10
+              px-[15px] py-[5px] md:px-[43px] md:py-[9px]
+              bg-[#9333EA] hover:bg-[#7E22CE]
+              text-white text-[16px] md:text-[20px]
+              font-bold rounded-[8px]
+              shadow-lg transition
+            "
+
+            >
+              Получить доступ
+            </button>
+          </div>
+        </div>
+
+        {/* ================= GIRL (ЗАФИКСИРОВАНА) ================= */}
+            <div
+              className="
+                absolute
+                top-[50px] right-[-30px]
+                md:top-[-10px] md:right-[-150px]
+                z-0 block
+              "
+            >
+
+          <img
+            src="/images/girl.png"
+            alt="girl"
+            className="w-[300px] md:w-[900px] h-auto select-none pointer-events-none"
+          />
+
+        </div>
+
+        {/* ================= DECOR LINES ================= */}
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <div className="absolute top-[40px] left-[200px]
+                          w-[180px] h-[650px]
+                          bg-gradient-to-b from-white/30 to-transparent
+                          rounded-[100px] rotate-[-40deg] opacity-30" />
+
+          <div className="absolute top-[40px] left-[760px]
+                          w-[180px] h-[650px]
+                          bg-gradient-to-b from-white/30 to-transparent
+                          rounded-[100px] rotate-[-40deg] opacity-20" />
+        </div>
+      </div>
+
+      {/* ================= BOTTOM CURVE ================= */}
+      <div
+      className="
+        absolute left-1/2 -translate-x-1/2 bg-[#F0FFF1] z-30
+        bottom-[-440px] md:bottom-[-620px]
+        w-[900px] md:w-[2500px]
+        h-[520px] md:h-[700px]
+      "
+      style={{ borderRadius: '100% 100% 0 0' }}
+    />
+
+
+        
+    </section>
+  );
+};
+
+
+
+const Problem = () => {
+  return (
+
+  <section className="relative w-full h-[900px] overflow-hidden bg-[#F0FFF1]">
+
+  {/* ===== ФОН (ЦИЛИНДРЫ) ===== */}
+  <div className="absolute inset-0 pointer-events-none z-0">
+    <div className="absolute w-[180px] h-[620px] rounded-[150px] rotate-[-40deg]
+                    bg-gradient-to-b from-[#5E14B1]/5 to-transparent
+                    top-[-80px] left-[5%]" />
+    <div className="absolute w-[180px] h-[620px] rounded-[150px] rotate-[-40deg]
+                    bg-gradient-to-b from-[#5E14B1]/4 to-transparent
+                    top-[40px] left-[48%]" />
+    <div className="absolute w-[180px] h-[620px] rounded-[150px] rotate-[-40deg]
+                    bg-gradient-to-b from-[#5E14B1]/3 to-transparent
+                    top-[220px] right-[-5%]" />
+    <div className="absolute w-[180px] h-[620px] rounded-[150px] rotate-[-40deg]
+                    bg-gradient-to-b from-[#5E14B1]/3 to-transparent
+                    bottom-[-220px] left-[0%]" />
+  </div>
+
+  {/* ===== КОНТЕНТ ===== */}
+  <div className="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-4 md:px-20">
+
+
+    {/* Заголовок + описание */}
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-24">
+      <h2
+        className="
+          font-enthalpy uppercase text-[#1A1A1A]
+          text-[clamp(48px,6vw,78px)]
+          leading-[1.0]
+          max-w-[720px]
+        "
+      >
+        Что мешает росту <br /> команды
+      </h2>
+
+      <p
+      className="
+        font-inter text-[#62717C]
+        text-[18px] leading-[1.5]
+        max-w-[520px]
+        font-normal
+        ml-3
+      "
+    >
+
+        Большинство компаний сталкиваются с одними и теми же
+        вызовами в управлении персоналом
+      </p>
+
+
+    </div>
+
+    {/* Карточки */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {cards.map((card) => (
         <div
-          className="relative w-full min-h-screen overflow-hidden"
-          style={{
-            background: 'linear-gradient(45deg, #5706AE 10%, #8265C6 57%, #F0FFF1 100%)',
-          }}
+          key={card.id}
+          className="
+            min-h-[460px]
+            bg-transparent
+            border-2 border-[#B9B3DC]
+            rounded-[8px]
+            p-6
+            flex flex-col
+            backdrop-blur-[8px]
+            transition-all duration-300
+            hover:-translate-y-4
+            hover:shadow-[0_20px_40px_rgba(185,179,220,0.2)]
+          "
         >
-          {/* ================= NAVBAR ================= */}
-          <nav className="relative z-10 w-full h-[96px] flex items-center">
-            <div
-              className="font-ubuntu text-white"
-              style={{
-                marginLeft: '150px', 
-                fontSize: '36px',
-                fontWeight: 1000,
-              }}
-            >
-              talim
-            </div>
+          <span className="font-inter text-[#5604AD] text-[64px] leading-none mb-12">
+            {card.id}
+          </span>
 
-            <div
-              className="flex items-center font-ubuntu ml-auto"
-              style={{
-                marginRight: '120px', 
-                gap: '50px',
-                fontSize: '18px',
-                fontWeight: 400,
-                color: 'rgba(255,255,255,0.9)',
-              }}
-            >
-              <a href="#" className="hover:text-white transition">О сервисе</a>
-              <a href="#" className="hover:text-white transition">Проблема</a>
-              <a href="#" className="hover:text-white transition">Что получаете</a>
-              <a href="#" className="hover:text-white transition">Отзывы</a>
+          <h3 className="font-inter text-[#1A1A1A] text-[28px] leading-[1.15] mb-5 whitespace-pre-line font-medium">
+            {card.title}
+          </h3>
 
-              {/* BUTTON 1: NAVBAR */}
-              <button
-                onClick={handleRedirect}
-                className="font-ubuntu text-white bg-[#9333EA] hover:bg-[#2F2F31] transition-colors duration-200 cursor-pointer"
-                style={{
-                  padding: '10px 39px',
-                  borderRadius: '8px',
-                  fontSize: '18px',
-                  fontWeight: 400,
-                }}
-              >
-                Получить доступ
-              </button>
-            </div>
-          </nav>
-          
-          {/* ================= BACKGROUND LINES (Верхние) ================= */}
-          <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-              <div className="absolute top-[3%] flex opacity-30">
-                  <div
-                  className="w-[180px] h-[600px] bg-gradient-to-b from-white/20 to-transparent rounded-[100px] rotate-[-40deg]"
-                  style={{ marginLeft: '240px' }}
-                  />
-                  <div
-                  className="w-[180px] h-[600px] bg-gradient-to-b from-white/20 to-transparent rounded-[100px] rotate-[-40deg]"
-                  style={{ marginLeft: '350px' }}
-                  />
+          <p className="font-inter text-[#7A7A7A] text-[18px] leading-[1.45] mt-auto">
+            {card.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+    );
+}
+const Karusel = () => {
+  return (
+    <section className="relative py-32 bg-[#F0FFF1] overflow-hidden">
+      
+      {/* ===== Заголовок ===== */}
+      <div className="max-w-[1440px] mx-auto px-4 md:px-[120px] mb-20">
+
+        <h2
+          className="
+            font-enthalpy uppercase text-[#1A1A1A]
+            text-[clamp(48px,6vw,76px)]
+            leading-[1.0]
+          "
+        >
+          Все для команды в одном месте
+        </h2>
+      </div>
+
+      {/* ===== Карусель ===== */}
+      <div className="relative overflow-hidden pl-[85px] carousel-overflow-container">
+      <div className="animate-infinite-scroll flex gap-8">
+
+          {[...allFeaturesData, ...allFeaturesData].map((item, idx) => (
+            <div
+              key={idx}
+              className="
+                relative w-[628px] h-[440px]
+                rounded-[28px]
+                overflow-hidden
+                flex-shrink-0
+                group
+              "
+            >
+              {/* Фон */}
+              <img
+                src={item.img}
+                alt={item.title}
+                className="
+                  absolute inset-0
+                  w-full h-full
+                  object-cover
+                  transition-transform duration-700
+                  group-hover:scale-105
+                "
+              />
+
+              {/* Затемнение */}
+              <div className="absolute inset-0 bg-black/35" />
+
+              {/* Заголовок */}
+              <div className="relative z-10 p-10">
+                <h3
+                  className="
+                    font-inter font-semibold
+                    text-white text-[32px]
+                    leading-tight
+                    max-w-[360px]
+                  "
+                >
+                  {item.title}
+                </h3>
               </div>
-          </div>
 
-          {/* HERO */}
-          <div className="relative z-10 w-full mt-[120px]">
-            <div
-              className="flex flex-col gap-6 font-ubuntu"
-              style={{ marginLeft: '150px', maxWidth: '630px' }} 
-            >
-              <h1 className="text-white text-[54px] leading-[70px] font-bold">
-                Единая платформа для управления командой
-              </h1>
-
-              <p className="text-white/90 text-[18px] leading-[28px]">
-                Business.talim - платформа для автоматизации HR-процессов, оценки
-                компетенций и развития сотрудников, обучения команд. Всё, что
-                нужно вашей команде, в одном месте.
-              </p>
-
-              {/* BUTTON 2: HERO BANNER */}
-              <button
-                onClick={handleRedirect}
-                className="font-ubuntu text-white bg-[#9333EA] hover:bg-[#2F2F31] transition-colors duration-200 cursor-pointer"
-                style={{
-                  marginTop: '24px',
-                  padding: '9px 43px',
-                  borderRadius: '8px',
-                  fontSize: '19px',
-                  fontWeight: 600,
-                  width: 'fit-content',
-                }}
-              >
-                Получить доступ
-              </button>
+              {/* Нижняя плашка */}
+              {item.text && (
+                <div
+                  className="
+                    absolute bottom-0 left-0 w-full
+                    bg-white/15 backdrop-blur-md
+                    px-8 py-10
+                    rounded-b-[28px]
+                  "
+                >
+                  <p
+                    className="
+                      font-inter text-white/90
+                      text-[16px] leading-relaxed
+                      font-light
+                      max-w-[520px]
+                    "
+                  >
+                    {item.text}
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+const Start = () => {
+  // 1. Defined the missing handler
+  const handleRedirect = () => {
+    window.open(AUTH_URL);
+  };
 
-          <div className="absolute left-[890px] top-0 h-[110%] pointer-events-none">
-            <img
-              src="/images/girl.png"
-              alt="girl"
-              className="h-full w-auto object-contain scale-130"
-            />
-          </div>
-
+  return (
+    <section className="w-full bg-white flex justify-center py-0 overflow-hidden">
+      <div
+        className="relative w-full max-w-[1920px] h-[700px] md:h-[850px] overflow-hidden"
+        style={{ backgroundColor: '#5603AD' }}
+      >
+        {/* ===== DECORATIVE CYLINDERS (BACKGROUND) ===== */}
+        <div className="absolute inset-0 pointer-events-none z-0">
           <div
-            className="absolute bottom-[-620px] left-1/2 -translate-x-1/2 w-[2500px] h-[700px] bg-[#F0FFF1]"
-            style={{ borderRadius: '100% 100% 0 0' }}
+            className="absolute w-[200px] h-[680px] rounded-[160px] opacity-50"
+            style={{
+              background: 'linear-gradient(to bottom, rgba(104,27,179), rgba(189,188,251,0))',
+              transform: 'rotate(-37deg)',
+              top: '-80px',
+              left: '-60px',
+            }}
+          />
+          <div
+            className="absolute w-[200px] h-[750px] rounded-[160px] opacity-20"
+            style={{
+              background: 'linear-gradient(to bottom, rgba(189,188,251,0.5), rgba(189,188,251,0))',
+              transform: 'rotate(-40deg)',
+              bottom: '-60px',
+              right: '-70px',
+            }}
           />
         </div>
 
-        {/* ================= SECTION: ПРОБЛЕМЫ ================= */}
-        <section
-          className="relative w-full bg-[#F0FFF1] py-32 overflow-hidden"
-          style={{ paddingLeft: '80px', paddingRight: '80px' }}
+        {/* ===== TOP WAVE ===== */}
+        <svg
+          viewBox="0 0 1920 260"
+          preserveAspectRatio="none"
+          className="absolute top-0 left-0 w-full h-[180px] md:h-[260px] z-10"
         >
-          {/* ===== ФОН (ЦИЛИНДРЫ) ===== */}
-          <div className="absolute inset-0 pointer-events-none z-0">
-            <div
-              className="absolute w-[183px] h-[620px] rounded-[150px]"
-              style={{
-                background: 'linear-gradient(to bottom, rgba(94,20,177,0.05), transparent)',
-                transform: 'rotate(-40deg)',
-                top: '-80px',
-                left: '1px',
-              }}
-            />
-            <div
-              className="absolute w-[183px] h-[620px] rounded-[150px]"
-              style={{
-                background: 'linear-gradient(to bottom, rgba(94,20,177,0.04), transparent)',
-                transform: 'rotate(-40deg)',
-                top: '40px',
-                left: '48%',
-              }}
-            />
-            <div
-              className="absolute w-[183px] h-[620px] rounded-[150px]"
-              style={{
-                background: 'linear-gradient(to bottom, rgba(94,20,177,0.035), transparent)',
-                transform: 'rotate(-40deg)',
-                top: '220px',
-                right: '-80px',
-              }}
-            />
-            <div
-              className="absolute w-[183px] h-[620px] rounded-[150px]"
-              style={{
-                background: 'linear-gradient(to bottom, rgba(94,20,177,0.03), transparent)',
-                transform: 'rotate(-40deg)',
-                bottom: '-220px',
-                left: '-1%',
-              }}
-            />
-            <div
-              className="absolute w-[183px] h-[620px] rounded-[150px]"
-              style={{
-                background: 'linear-gradient(to bottom, rgba(94,20,177,0.035), transparent)',
-                transform: 'rotate(-35deg)',
-                top: '800px',
-                right: '-80px',
-              }}
-            />
+          <path d="M0,0 H1920 V90 Q960,300 0,90 Z" fill="#F0FFF1" />
+        </svg>
+
+        {/* ===== BOTTOM WAVE ===== */}
+        <svg
+          viewBox="0 0 1920 260"
+          preserveAspectRatio="none"
+          className="absolute bottom-0 left-0 w-full h-[180px] md:h-[260px] z-10"
+        >
+          <path d="M0,260 H1920 V170 Q960,-40 0,170 Z" fill="#ffffff" />
+        </svg>
+
+        {/* ===== CONTENT ===== */}
+        <div className="relative z-20 h-full flex flex-col items-center justify-center text-center text-white px-6">
+          <div className="mb-6 px-6 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm font-medium">
+            Бесплатный доступ на 14 дней
           </div>
 
-          {/* ===== КОНТЕНТ ===== */}
-          <div className="relative z-10 max-w-[1440px] mx-auto pt-[120px]">
-            {/* Заголовок + описание */}
-            <div className="flex justify-between items-start mb-24">
-              <h2
-                className="font-enthalpy uppercase text-[#1A1A1A]"
-                style={{
-                  fontSize: '78px',
-                  lineHeight: '1.0',
-                  maxWidth: '700px',
-                  marginLeft: '85px',
-                }}
-              >
-                Что мешает росту <br /> команды
-              </h2>
-              <p
-                className="font-inter text-[#2F2F31]"
-                style={{
-                  fontSize: '18px',
-                  fontWeight: 400,
-                  lineHeight: '26px',
-                  maxWidth: '520px',
-                  textAlign: 'left',
-                }}
-              >
-                Большинство компаний сталкиваются с одними и теми же
-                вызовами в управлении персоналом
-              </p>
-            </div>
+          <h1 className="
+          font-enthalpy
+          uppercase
+          text-3xl md:text-[52px]
+          leading-tight
+          mb-6
+          max-w-4xl
+        ">
 
-            {/* Карточки */}
-            <div className="flex justify-start gap-[21px] items-start pt-10 ml-[85px]">
-              {cards.map((card) => (
-                <div
-                  key={card.id}
-                  className="
-                    w-[305px] h-[494px]
-                    bg-transparent 
-                    border-2 border-[#B9B3DC] 
-                    rounded-[8px]
-                    p-[24px]
-                    flex flex-col
-                    backdrop-blur-[8px] 
-                    transition-all duration-300 ease-out
-                    hover:-translate-y-6
-                    hover:shadow-[0_20px_40px_rgba(185,179,220,0.2)]
-                  "
-                >
-                  <span
-                    className="text-[#5604AD] text-[68px] leading-none mb-[60px] block font-inter"
-                    style={{ fontWeight: 400 }}
-                  >
-                    {card.id}
-                  </span>
+            Начните управление командой <br className="hidden md:block" /> уже сегодня
+          </h1>
 
-                  <h3
-                    className="text-[#1A1A1A] text-[30px] leading-[1.15] mb-6 font-inter whitespace-pre-line"
-                    style={{ fontWeight: 500 }}
-                  >
-                    {card.title}
-                  </h3>
+          <p className="text-white/80 text-base md:text-lg mb-10 max-w-2xl">
+            Найм, адаптация, оценка и развитие сотрудников <br className="hidden md:block" />
+            в <span className="text-white font-semibold underline decoration-purple-400">business.talim</span>
+          </p>
 
-                  <p
-                    className="text-[#7A7A7A] text-[18px] leading-[1.45] font-inter"
-                    style={{ fontWeight: 400 }}
-                  >
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SECTION: КАРУСЕЛЬ (Все для команды) ================= */}
-        <section className="py-32 bg-[#F0FFF1] overflow-hidden">
-          {/* Заголовок */}
-          <div
-            className="mb-16 max-w-[1440px] mx-auto"
-            style={{
-              paddingLeft: '120px',
-              marginTop: '-40px',
-            }}
+          <button 
+            onClick={handleRedirect}
+            className="w-full max-w-[240px] h-[56px] bg-white text-[#5603AD] rounded-xl font-bold text-lg transition-all hover:bg-purple-50 active:scale-95 shadow-lg cursor-pointer"
           >
-            <h2 className="font-enthalpy text-[76px] uppercase text-[#1A1A1A] leading-none">
-              Все для команды в одном месте
-            </h2>
-          </div>
+            Получить доступ
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+const Otz = () => {
+  return (
+    <section className="py-32 bg-white overflow-hidden">
+      {/* ===== Заголовок секции ===== */}
+      <div className="
+      px-4 md:px-20 mb-20 max-w-[1440px] mx-auto
+      flex flex-col md:flex-row gap-4 md:gap-0
+    ">
 
-          {/* Карусель */}
-          <div className="flex overflow-hidden no-scrollbar pl-[85px]">
-            <div className="animate-infinite-scroll flex gap-8">
-              {[...allFeaturesData, ...allFeaturesData].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="
-                    relative w-[628px] h-[440px]
-                    rounded-[28px]
-                    overflow-hidden
-                    flex-shrink-0
-                    group
-                  "
-                >
-                  {/* PNG / IMAGE — НА ВЕСЬ КОНТЕЙНЕР */}
+        <h2 className="font-enthalpy text-[80px] uppercase text-[#1A1A1A] leading-none tracking-tight">
+          Отзывы
+        </h2>
+
+        <p className="
+        text-[#7A7A7A]
+        max-w-full md:max-w-[320px]
+        text-[16px]
+        font-inter
+        leading-tight
+      ">
+
+          Что говорят компании, которые уже трансформировали свои процессы
+        </p>
+      </div>
+
+      {/* ===== Обертка для анимации ===== */}
+      <div className="reviews-overflow-container">
+        <div className="animate-reviews gap-8 px-8 md:px-20">
+          {[...reviewsData, ...reviewsData].map((r, idx) => (
+            <div
+              key={idx}
+              className="flex-shrink-0 flex items-center bg-white border-2 border-[#C1B3E3] rounded-[40px] p-8"
+              style={{ width: '1058px', height: '515px' }}
+            >
+              {/* Левая часть */}
+              <div className="flex flex-col items-center w-[300px] mr-8 flex-shrink-0">
+                <div className="w-[280px] h-[320px] rounded-[30px] overflow-hidden mb-6">
                   <img
-                    src={item.img}
-                    alt={item.title}
-                    className="
-                      absolute inset-0
-                      w-full h-full
-                      object-cover
-                      transition-transform duration-700
-                      group-hover:scale-105
-                    "
+                    src={r.image}
+                    alt={r.name}
+                    className="w-full h-full object-cover"
                   />
-
-                  {/* Затемнение */}
-                  <div className="absolute inset-0 bg-black/40" />
-
-                  {/* Заголовок */}
-                  <div className="relative z-10 p-10">
-                    <h3 className="text-white text-[32px] font-inter font-semibold leading-tight max-w-[360px]">
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  {/* НИЖНЯЯ СТЕКЛЯННАЯ ПЛАШКА */}
-                  {idx % allFeaturesData.length !== 0 && item.text && (
-                    <div
-                      className="
-                        absolute bottom-0 left-0 w-full
-                        bg-white/15 backdrop-blur-md
-                        px-8 py-10
-                        rounded-b-[28px]
-                      "
-                    >
-                      <p className="text-white/90 text-[16px] leading-relaxed font-inter font-extralight max-w-[520px]">
-                        {item.text}
-                      </p>
-                    </div>
-                  )}
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* ================= SECTION: CALL TO ACTION (Цилиндры) ================= */}
-        <section className="w-full bg-white flex justify-center py-0 overflow-hidden">
-          <div
-            className="relative w-full max-w-[1920px] h-[850px] overflow-hidden"
-            style={{ backgroundColor: '#5603AD' }}
-          >
-            {/* ===== ЦИЛИНДРЫ (ФОН) ===== */}
-            <div className="absolute inset-0 pointer-events-none z-0">
-              {/* Левый цилиндр */}
-              <div
-                className="absolute w-[200px] h-[680px] rounded-[160px]"
-                style={{
-                  background:
-                    'linear-gradient(to bottom, rgba(104,27,179), rgba(189,188,251,0))',
-                  transform: 'rotate(-37deg)',
-                  top: '-80px',
-                  left: '-60px',
-                }}
-              />
-              {/* Правый цилиндр */}
-              <div
-                className="absolute w-[200px] h-[750px] rounded-[160px]"
-                style={{
-                  background:
-                    'linear-gradient(to bottom, rgba(189,188,251,0.1), rgba(189,188,251,0))',
-                  transform: 'rotate(-40deg)',
-                  bottom: '-60px',
-                  right: '-70px',
-                }}
-              />
-            </div>
-
-            {/* ===== Верхняя глубокая волна ===== */}
-            <svg
-              viewBox="0 0 1920 260"
-              preserveAspectRatio="none"
-              className="absolute top-0 left-0 w-full h-[260px] z-10"
-            >
-              <path d="M0,0 H1920 V90 Q960,300 0,90 Z" fill="#F0FFF1" />
-            </svg>
-
-            {/* ===== Нижняя глубокая волна ===== */}
-            <svg
-              viewBox="0 0 1920 260"
-              preserveAspectRatio="none"
-              className="absolute bottom-0 left-0 w-full h-[260px] z-10"
-            >
-              <path d="M0,260 H1920 V170 Q960,-40 0,170 Z" fill="#ffffff" />
-            </svg>
-
-            {/* ===== Контент ===== */}
-            <div className="relative z-20 h-full flex flex-col items-center justify-center text-center text-white px-4">
-              <div className="mb-8 px-6 py-2 rounded-full bg-white/15 text-sm font-inter">
-                Бесплатный доступ на 14 дней
+                <div className="w-full pl-4">
+                  <div className="text-[22px] font-bold text-[#1A1A1A] font-inter">
+                    {r.name}
+                  </div>
+                  <div className="text-[14px] text-[#9CA3AF] font-inter mt-1">
+                    {r.role}
+                  </div>
+                </div>
               </div>
 
-              <h1 className="text-[52px] leading-tight font-enthalpy uppercase mb-6">
-                Начните управление командой <br /> уже сегодня
-              </h1>
+              {/* Правая часть */}
+              <div className="flex-1 h-full border-2 border-[#C1B3E3] rounded-[32px] p-12 relative flex flex-col justify-center">
+                
+                {/* Декор круги */}
+                <div className="absolute top-0 right-0 w-64 h-64 overflow-hidden pointer-events-none opacity-40">
+                  {[...Array(6)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="absolute border border-[#5604AD] rounded-full"
+                      style={{
+                        width: `${(i + 1) * 80}px`,
+                        height: `${(i + 1) * 80}px`,
+                        top: '-40px',
+                        right: '-40px',
+                        opacity: 1 - i * 0.15,
+                      }}
+                    />
+                  ))}
+                </div>
 
-              <p className="text-white/80 text-lg mb-10 font-inter">
-                Найм, адаптация, оценка и развитие сотрудников <br />
-                в <span className="text-white font-medium">business.talim</span>
-              </p>
+                {/* Кавычки */}
+                <div className="absolute top-12 right-12 pointer-events-none">
+                  <img
+                    src="/images/Vector.png"
+                    alt="quotes"
+                    className="w-[68px] opacity-80"
+                  />
+                </div>
 
-              {/* BUTTON 3: CALL TO ACTION */}
-              <button 
-                onClick={handleRedirect}
-                className="w-[220px] h-[52px] bg-white text-[#5B0DB8] rounded-xl font-semibold font-inter transition hover:scale-105 cursor-pointer"
-              >
-                Получить доступ
-              </button>
+                <h3 className="text-[32px] font-bold text-[#1A1A1A] font-inter mb-6 pr-10">
+                  {r.title}
+                </h3>
+
+                <p className="text-[18px] text-[#4B5563] leading-relaxed font-inter font-light">
+                  {r.text}
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
-        {/* ================= SECTION: ОТЗЫВЫ ================= */}
-        <section className="py-32 bg-white overflow-hidden">
-          {/* Заголовок секции */}
-          <div className="px-8 md:px-20 mb-20 max-w-[1440px] mx-auto flex justify-between items-center">
-            <h2 className="font-enthalpy text-[80px] uppercase text-[#1A1A1A] leading-none tracking-tight">
-              Отзывы
-            </h2>
-            <p className="text-[#7A7A7A] max-w-[320px] text-[16px] font-inter leading-tight">
-              Что говорят компании, которые уже трансформировали свои процессы
+const Service = ({ cards }) => {
+  
+  
+
+  return (
+    <section className="bg-white font-inter pt-20 md:pt-[120px] pb-20">
+      <div className="px-6 md:px-[110px] max-w-[1440px] mx-auto">
+        
+        {/* ===== Header ===== */}
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-8">
+          <h2 className="font-enthalpy text-5xl md:text-[86px] uppercase leading-[0.85] tracking-tight text-[#1A1A1A]">
+            О сервисе
+          </h2>
+
+          <div className="max-w-[520px] text-base md:text-[18px] leading-relaxed text-[#334155]">
+            <p className="mb-4">
+              Business.talim — сервис для управления командой в одной
+              платформе: от найма и адаптации до оценки, развития и
+              обучения сотрудников.
+            </p>
+            <p>
+              Он объединяет ключевые HR-процессы и инструменты
+              руководителя, чтобы команда росла управляемо, а
+              решения принимались на данных, а не «на ощущениях».
             </p>
           </div>
+        </div>
 
-          {/* Обертка для анимации */}
-          <div className="reviews-overflow-container">
-            {/* Используем быстрый класс animate-reviews */}
-            <div className="animate-reviews gap-8 no-scrollbar px-8 md:px-20">
-              
-              {/* Удваиваем массив reviewsData для бесконечного эффекта */}
-              {[...reviewsData, ...reviewsData].map((r, idx) => (
-                <div
-                  key={idx}
-                  className="flex-shrink-0 flex items-center bg-white border-2 border-[#C1B3E3] rounded-[40px] p-8"
-                  style={{ width: '1058px', height: '515px' }}
-                >
-                  {/* Левая часть: Фото и подпись */}
-                  <div className="flex flex-col items-center w-[300px] mr-8 flex-shrink-0">
-                    <div className="w-[280px] h-[320px] rounded-[30px] overflow-hidden mb-6">
-                      <img
-                        src={r.image}
-                        alt={r.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="text-left w-full pl-4 whitespace-normal">
-                      <div className="text-[22px] font-bold text-[#1A1A1A] font-inter">
-                        {r.name}
-                      </div>
-                      <div className="text-[14px] text-[#9CA3AF] font-inter mt-1">
-                        {r.role}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Правая часть: Контент с текстом */}
-                  <div className="flex-1 h-full border-2 border-[#C1B3E3] rounded-[32px] p-12 relative flex flex-col justify-center whitespace-normal">
-                    
-                    {/* Декоративные круги в углу */}
-                    <div className="absolute top-0 right-0 overflow-hidden w-64 h-64 pointer-events-none opacity-40">
-                      {[...Array(6)].map((_, i) => (
-                        <div
-                          key={i}
-                          className="absolute border border-[#5604AD] rounded-full"
-                          style={{
-                            width: `${(i + 1) * 80}px`,
-                            height: `${(i + 1) * 80}px`,
-                            top: '-40px',
-                            right: '-40px',
-                            opacity: 1 - i * 0.15,
-                          }}
-                        />
-                      ))}
-                    </div>
-
-                    {/* Иконка кавычек */}
-                    <div className="absolute top-12 right-12 z-10 pointer-events-none">
-                      <img
-                        src="/images/Vector.png" 
-                        alt="quotes"
-                        className="w-[68px] h-auto opacity-80"
-                      />
-                    </div>
-
-                    <h3 className="text-[32px] font-bold leading-tight text-[#1A1A1A] font-inter mb-6 pr-10">
-                      {r.title}
-                    </h3>
-                    <p className="text-[18px] text-[#4B5563] leading-relaxed font-inter font-light">
-                      {r.text}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SECTION: О СЕРВИСЕ ================= */}
-        <section className="bg-white font-inter pt-[120px]">
-          <div className="px-[110px]">
-            {/* Заголовок */}
-            <div className="flex justify-between items-start">
-              <h2 className="font-enthalpy text-[86px] uppercase leading-[0.85] tracking-tight text-[#1A1A1A]">
-                О сервисе
-              </h2>
-              <div className="max-w-[520px] text-[18px] leading-relaxed mt-6 text-[#334155]">
-                <p className="font-normal mb-4">
-                  Business.talim - сервис для управления командой в одной
-                  платформе: от найма и адаптации до оценки, развития и
-                  обучения сотрудников. 
-                </p>
-                <p className="font-normal">
-                  Он объединяет ключевые HR-процессы и инструменты
-                  руководителя, чтобы команда росла управляемо, а
-                  решения принимались на данных, а не “на ощущениях”.
-                </p>
-              </div>
-            </div>
-
-            {/* Сетка карточек */}
-            <div className="mt-[80px]">
-              <div
-                className="grid"
-                style={{
-                  gridTemplateColumns: '280px 280px 280px 280px',
-                  gridTemplateRows: 'repeat(3, 460px)',
-                  gap: '40px',
-                }}
-              >
-                {/* БОЛЬШАЯ КАРТОЧКА */}
-                <div
-                  style={{ 
-                    gridColumn: '1 / 2',
-                    gridRow: '1 / 3'
-                  }}
-                  className="
-                    group
-                    border-2 border-[#6B23B7]
-                    rounded-[10px]
-                    px-4 py-8
-                    flex flex-col
-                    bg-white
-                    transition-all duration-300
-                    hover:bg-[#6B23B7]
-                    overflow-hidden
-                  "
-                >
-                  {/* КОНТЕНТ */}
-                  <div className="flex-1">
-                    {/* ИКОНКА */}
-                    <div
-                      className="
-                        w-10 h-10
-                        rounded-md
-                        bg-[#F4F4F5]
-                        flex items-center justify-center
-                        mb-8
-                        transition-colors duration-300
-                        group-hover:bg-[#4E148F]
-                      "
-                    >
-                      <img src={card[0].iconImg} alt="" />
-                    </div>
-
-                    {/* ТЕКСТОВЫЙ БЛОК */}
-                    <div className="mt-22">
-                      <h3
-                        className="
-                          text-[30px]
-                          font-bold
-                          leading-tight
-                          mb-6
-                          text-[#1A1A1A]
-                          transition-colors duration-300
-                          group-hover:text-white
-                        "
-                      >
-                        {card[0].title}
-                      </h3>
-
-                      <p
-                        className="
-                          text-[18px]
-                          leading-relaxed
-                          text-[#9CA3AF]
-                          transition-colors duration-300
-                          group-hover:text-[#E5D9F5]
-                        "
-                      >
-                        {card[0].text}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* ИЗОБРАЖЕНИЕ */}
-                  <img
-                    src={card[0].img}
-                    alt=""
-                    className="
-                      w-full
-                      h-[240px]
-                      object-cover
-                      rounded-[10px]
-                      mt-8
-                    "
-                  />
-                </div>
-
-                {/* МАЛЕНЬКИЕ КАРТОЧКИ */}
-                {card.slice(1).map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="
-                      group border-2 border-[#6B23B7] rounded-[16px]
-                      px-4 py-8
-                      flex flex-col bg-white
-                      transition-all duration-300
-                      hover:bg-[#6B23B7]
-                    "
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-[#F4F4F5] flex items-center justify-center mb-4 group-hover:bg-[#4E148F]">
-                      <img src={item.iconImg} alt="" />
-                    </div>
-                    <h3 className="text-[30px] font-bold leading-tight mb-3 text-[#1A1A1A] group-hover:text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-[18px] text-[#9CA3AF] leading-relaxed group-hover:text-[#E5D9F5]">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= FOOTER ================= */}
-        <footer className="bg-[#111] text-white pt-32 pb-16 px-8 md:px-[10%] relative overflow-hidden">
-          {/* Изгиб сверху */}
-          <div className="absolute top-0 left-0 w-full h-24 bg-white rounded-b-[100%] scale-x-110"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
+        {/* ===== Grid System ===== */}
+        <div className="mt-12 md:mt-[80px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-[40px]">
             
-            {/* О продукте */}
-            <div className="flex flex-col gap-6">
-              <h4 className="font-bold text-lg">О продукте</h4>
-              <p className="text-gray-400 text-sm leading-relaxed max-w-[240px]">
-                Платформа для управления талантами, оценки компетенций и автоматизации HR-процессов.
-              </p>
-
-              <div className="mt-4">
-                <span className="block text-gray-500 mb-4 text-xs uppercase tracking-widest">
-                  Соцсети
-                </span>
-                <div className="flex gap-5 items-center opacity-80">
-                  <a href="#" className="hover:opacity-100 transition">
-                    <img src="/images/Instagram.png" alt="Instagram" className="w-6 h-6" />
-                  </a>
-                  <a href="#" className="hover:opacity-100 transition">
-                    <img src="/images/telegram.png" alt="Telegram" className="w-6 h-6" />
-                  </a>
-                  <a href="#" className="hover:opacity-100 transition">
-                    <img src="/images/Linkedin.png" alt="LinkedIn" className="w-6 h-6" />
-                  </a>
+            {/* ===== Featured Large Card (Item 0) ===== */}
+            <div
+              className="lg:col-span-1 lg:row-span-2 group border-2 border-[#6B23B7] rounded-[16px] px-6 py-8 flex flex-col bg-white transition-all duration-300 hover:bg-[#6B23B7] overflow-hidden"
+            >
+              <div className="flex-1">
+                <div className="w-12 h-12 rounded-xl bg-[#F4F4F5] flex items-center justify-center mb-8 transition-colors duration-300 group-hover:bg-[#4E148F]">
+                  <img src={card[0].iconImg} alt="" className="w-6 h-6" />
                 </div>
+
+                <h3 className="text-2xl md:text-[30px] font-bold leading-tight mb-6 text-[#1A1A1A] group-hover:text-white">
+                  {card[0].title}
+                </h3>
+
+                <p className="text-base md:text-[18px] leading-relaxed text-[#9CA3AF] group-hover:text-[#E5D9F5]">
+                  {card[0].text}
+                </p>
               </div>
+
+              {card[0].img && (
+                <img
+                  src={card[0].img}
+                  alt=""
+                  className="w-full h-[200px] md:h-[240px] object-cover rounded-[10px] mt-8 transition-transform group-hover:scale-105"
+                />
+              )}
             </div>
 
-            {/* Продукт */}
-            <div className="flex flex-col gap-4">
-              <h4 className="font-bold text-lg">Продукт</h4>
-              <nav className="flex flex-col gap-3 text-sm text-gray-400">
-                <a href="#" className="hover:text-white transition">Возможности</a>
-                <a href="#" className="hover:text-white transition">Отзывы</a>
-                <a href="#" className="hover:text-white transition">О сервисе</a>
-                <a href="#" className="hover:text-white transition">FAQ</a>
-              </nav>
-            </div>
+            {/* ===== Smaller Cards (Item 1 to N) ===== */}
+            {card.slice(1).map((item, idx) => (
+              <div
+                key={idx}
+                className="group border-2 border-[#6B23B7] rounded-[16px] px-6 py-8 flex flex-col bg-white transition-all duration-300 hover:bg-[#6B23B7] min-h-[300px]"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#F4F4F5] flex items-center justify-center mb-6 group-hover:bg-[#4E148F]">
+                  <img src={item.iconImg} alt="" className="w-6 h-6" />
+                </div>
 
-            {/* Ресурсы */}
-            <div className="flex flex-col gap-4">
-              <h4 className="font-bold text-lg">Ресурсы</h4>
-              <nav className="flex flex-col gap-3 text-sm text-gray-400">
-                <a href="#" className="hover:text-white transition">Блог</a>
-                <a href="#" className="hover:text-white transition">Документация</a>
-                <a href="#" className="hover:text-white transition">API</a>
-                <a href="#" className="hover:text-white transition">Поддержка</a>
-              </nav>
-            </div>
+                <h3 className="text-2xl md:text-[28px] font-bold leading-tight mb-4 text-[#1A1A1A] group-hover:text-white">
+                  {item.title}
+                </h3>
 
-            {/* Контакты */}
-            <div className="flex flex-col gap-4">
-              <h4 className="font-bold text-lg">Контакты</h4>
-              <div className="text-sm text-gray-400 flex flex-col gap-3">
-                <a href="mailto:hello@business.talim" className="hover:text-white transition">
-                  hello@business.talim
-                </a>
-                <a href="tel:+7XXX-XXX-XX-XX" className="hover:text-white transition">
-                  +7 (XXX) XXX-XX-XX
-                </a>
+                <p className="text-base md:text-[17px] text-[#9CA3AF] leading-relaxed group-hover:text-[#E5D9F5]">
+                  {item.text}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
+        </div>
 
-          <div className="mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 uppercase tracking-[0.3em]">
-            © 2026 talim business. all rights reserved.
-          </div>
-        </footer>
-      </>
-    );
-  };
+      </div>
+    </section>
+  );
+};
 
-  export default Hero;
+
+
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      {/* <img
+        src="/images/girl.png"
+        className="absolute right-[-60px] top-[-20px] z-0"
+      /> */}
+      <Problem />
+      <Karusel />
+      <Start />
+      <Otz />
+      <Service />
+    </>
+  );
+}

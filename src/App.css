@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter_18pt-ExtraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter_18pt-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter_18pt-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Enthalpy 298';
+    src: url('/fonts/enthalpy298regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+}
+@keyframes carousel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-40%);
+  }
+}
+
+.animate-carousel {
+  animation: carousel 30s linear infinite;
+}
+
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}
+
+.animate-reviews {
+  display: flex;
+  width: max-content;
+  animation: infinite-scroll 25s linear infinite;
+}
+
+.animate-reviews:hover {
+  animation-play-state: paused;
+}
+
+.reviews-overflow-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+
+@layer utilities {
+  .font-enthalpy {
+    font-family: 'Enthalpy 298', sans-serif !important;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif !important;
+    
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    height: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    margin-left: 5%;
+    margin-right: 30%;
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #7B2CBF;
+    border-radius: 10px;
+  }
+}
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
