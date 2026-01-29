@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* =========================
+   BASE / FONTS
+========================= */
 @layer base {
   @font-face {
     font-family: 'Inter';
@@ -24,6 +27,7 @@
     font-style: normal;
     font-display: swap;
   }
+
   @font-face {
     font-family: 'Enthalpy 298';
     src: url('/fonts/enthalpy298regular.otf') format('opentype');
@@ -32,12 +36,21 @@
     font-display: swap;
   }
 }
+
+/* =========================
+   FONTS HELPERS
+========================= */
 .font-enthalpy {
   font-family: 'Enthalpy 298', sans-serif !important;
 }
 
+.font-inter {
+  font-family: 'Inter', sans-serif !important;
+}
 
-
+/* =========================
+   ANIMATIONS
+========================= */
 @keyframes infinite-scroll {
   from {
     transform: translateX(0);
@@ -47,50 +60,71 @@
   }
 }
 
+/* Общие стили для движущихся лент */
 .animate-infinite-scroll,
 .animate-reviews {
   display: flex;
   width: max-content;
   animation: infinite-scroll 60s linear infinite;
+  will-change: transform;
+  user-select: none;
 }
 
-.reviews-overflow-container {
-  overflow: hidden;
-  width: 100%;
-}
-.carousel-overflow-container:hover .animate-infinite-scroll {
-  animation-play-state: paused;
-}
+/* =========================
+   STOP / PAUSE LOGIC
+========================= */
 
+/* Остановка при наведении мышкой (Desktop) */
+.carousel-overflow-container:hover .animate-infinite-scroll,
 .reviews-overflow-container:hover .animate-reviews {
   animation-play-state: paused;
 }
 
-@layer utilities {
-  .font-enthalpy {
-    font-family: 'Enthalpy 298', sans-serif !important;
-  }
-
-  .font-inter {
-    font-family: 'Inter', sans-serif !important;
-    
-  }
-
-  .custom-scrollbar::-webkit-scrollbar {
-    height: 4px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    margin-left: 5%;
-    margin-right: 30%;
-    border-radius: 10px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #7B2CBF;
-    border-radius: 10px;
-  }
+/* Остановка при касании пальцем (Mobile) */
+.carousel-overflow-container:active .animate-infinite-scroll,
+.reviews-overflow-container:active .animate-reviews {
+  animation-play-state: paused;
 }
-html, body {
+
+/* =========================
+   CONTAINERS & SWIPE SUPPORT
+========================= */
+.reviews-overflow-container,
+.carousel-overflow-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  /* touch-action: pan-y позволяет скроллить страницу вертикально, 
+     даже если палец на карусели */
+  touch-action: pan-y; 
+}
+
+/* Курсор "руки" для индикации возможности взаимодействия */
+.animate-reviews,
+.animate-infinite-scroll {
+  cursor: grab;
+}
+
+.animate-reviews:active,
+.animate-infinite-scroll:active {
+  cursor: grabbing;
+}
+
+/* =========================
+   GLOBAL FIXES
+========================= */
+html,
+body {
   overflow-x: hidden;
   max-width: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Скрытие скроллбара, если он мешает эстетике */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -59,22 +59,27 @@ const card = [
     },
   ];
 
-  const reviewsData = [
-    {
-      name: "Марат Абдуллаев",
-      role: "Head of Engineering, TechFlow",
-      image: "/images/image 1.png", 
-      title: "Business.talim помог нам навести",
-      text: "порядок в оценке команды из 40+ разработчиков. Теперь я вижу реальные компетенции каждого сотрудника и могу планировать развитие на основе данных, а не интуиции."
-    },
-    {
-      name: "Диана Нурланова",
-      role: "HR Director, AALDO Group",
-      image: "/images/umit-s889jHYei5s-unsplash 1.png",
-      title: "Раньше закрытие одной вакансии занимало 3-4 недели.",
-      text: "С talim мы сократили время до 10 дней благодаря автоматизации подбора и умной фильтрации кандидатов. Рекомендую!"
-    }
-  ];
+const reviewsData = [
+  {
+    name: "Марат Абдуллаев",
+    role: "Head of Engineering, TechFlow",
+    title: "Business.talim помог нам навести",
+    text: "порядок в оценке команды из 40+ разработчиков. Теперь я вижу реальные компетенции каждого сотрудника и могу планировать развитие на основе данных, а не интуиции.",
+    imageDesktop: "/images/image 1.png",
+    imageMobile: "/images/otz.png",
+    // Увеличиваем w и меняем bottom на 0, чтобы фото стояло на нижнем краю внешней рамки
+    photoStyles: "left-[-20px] bottom-0 w-[180px] z-30" 
+  },
+  {
+    name: "Диана Нурланова",
+    role: "HR Director, AALDO Group",
+    title: "Раньше закрытие одной вакансии занимало 3–4 недели.",
+    text: "С talim мы сократили время до 10 дней благодаря автоматизации подбора и умной фильтрации кандидатов. Рекомендую!",
+    imageDesktop: "/images/umit-s889jHYei5s-unsplash 1.png",
+    imageMobile: "/images/otz2.png",
+    photoStyles: "left-[-20px] bottom-[-50px] w-[180px] z-30" 
+  }
+];
 
   const cards = [
     { 
@@ -201,67 +206,70 @@ const Hero = () => {
         </nav>
 
         {/* ================= CONTENT ================= */}
-          <div className="relative z-20 px-[16px] md:px-[100px] pt-[80px] md:pt-[120px]">
-          <div className="max-w-[650px]">
-            <h1
-            className="
-              font-inter font-bold text-white
-              text-[24px] md:text-[54px]
-              leading-tight
-            "
-          >
 
-              Единая платформа для управления командой
-            </h1>
 
-            <p
-            className="
-              font-inter text-white/90
-              text-[12px] md:text-[18px]
-              mt-4 md:mt-5
-              leading-relaxed
-            "
-          >
+          <div className="relative z-20 px-[16px] md:px-[100px] pt-[30px] md:pt-[120px]">
+  {/* Добавляем w-full или проценты для мобилки, чтобы текст не растягивался до картинки */}
+  <div className="max-w-[650px] w-full md:w-auto relative z-30"> 
+    <h1
+      className="
+        font-inter font-bold text-white
+        text-[24px] md:text-[54px]
+        leading-tight
+        /* Ограничиваем ширину самого заголовка на мобилке, чтобы не перекрывал девочку */
+        max-w-[80%] md:max-w-none 
+      "
+    >
+      Единая платформа для управления командой
+    </h1>
 
-              Business.talim — платформа для автоматизации HR-процессов,
-              оценки компетенций, развития сотрудников и обучения команд.
-              Всё, что нужно вашей команде, в одном месте.
-            </p>
+    <p
+      className="
+        font-inter text-white/90
+        text-[12px] md:text-[18px]
+        mt-4 md:mt-5
+        leading-relaxed
+        /* Ограничиваем ширину описания */
+        max-w-[75%] md:max-w-none
+      "
+    >
+      Business.talim - платформа для автоматизации HR-процессов, оценки
+      компетенций и развития сотрудников, обучения команд. Всё, что 
+      нужно вашей команде, в одном месте.
+    </p>
 
-            <button
-              onClick={handleRedirect}
-              className="
-              mt-1 md:mt-10
-              px-[15px] py-[5px] md:px-[43px] md:py-[9px]
-              bg-[#9333EA] hover:bg-[#7E22CE]
-              text-white text-[16px] md:text-[20px]
-              font-bold rounded-[8px]
-              shadow-lg transition
-            "
+    <button
+      onClick={handleRedirect}
+      className="
+        mt-6 md:mt-10 /* Увеличил mt на мобилке, чтобы кнопка не прилипала */
+        px-[15px] py-[8px] md:px-[43px] md:py-[12px]
+        bg-[#9333EA] hover:bg-[#7E22CE]
+        text-white text-[16px] md:text-[20px]
+        font-bold rounded-[8px]
+        shadow-lg transition
+      "
+    >
+      Получить доступ
+    </button>
+  </div>
+</div>
 
-            >
-              Получить доступ
-            </button>
-          </div>
-        </div>
-
-        {/* ================= GIRL (ЗАФИКСИРОВАНА) ================= */}
-            <div
-              className="
-                absolute
-                top-[50px] right-[-30px]
-                md:top-[-10px] md:right-[-150px]
-                z-0 block
-              "
-            >
-
-          <img
-            src="/images/girl.png"
-            alt="girl"
-            className="w-[300px] md:w-[900px] h-auto select-none pointer-events-none"
-          />
-
-        </div>
+        <div
+        className="
+          absolute
+          top-[50px] right-[20px] 
+          
+          md:top-[-10px] md:right-[-100px] 
+          
+          z-0 block
+        "
+      >
+        <img
+          src="/images/girl.png"
+          alt="girl"
+          className="w-[300px] md:w-[850px] h-auto select-none pointer-events-none"
+        />
+      </div>
 
         {/* ================= DECOR LINES ================= */}
         <div className="pointer-events-none absolute inset-0 z-10">
@@ -299,10 +307,11 @@ const Hero = () => {
 const Problem = () => {
   return (
 
-  <section className="relative w-full h-[900px] overflow-hidden bg-[#F0FFF1]">
+    <section className="relative w-full py-20 md:py-32 bg-[#F0FFF1] min-h-[900px]">
 
   {/* ===== ФОН (ЦИЛИНДРЫ) ===== */}
-  <div className="absolute inset-0 pointer-events-none z-0">
+  <div className="absolute inset-0 pointer-events-none z-0 hidden md:block">
+
     <div className="absolute w-[180px] h-[620px] rounded-[150px] rotate-[-40deg]
                     bg-gradient-to-b from-[#5E14B1]/5 to-transparent
                     top-[-80px] left-[5%]" />
@@ -318,7 +327,7 @@ const Problem = () => {
   </div>
 
   {/* ===== КОНТЕНТ ===== */}
-  <div className="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-4 md:px-20">
+  <div className="relative z-10 max-w-[1440px] mx-auto px-2 sm:px-4 md:px-20">
 
 
     {/* Заголовок + описание */}
@@ -355,25 +364,37 @@ const Problem = () => {
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {cards.map((card) => (
         <div
-          key={card.id}
-          className="
-            min-h-[460px]
-            bg-transparent
-            border-2 border-[#B9B3DC]
-            rounded-[8px]
-            p-6
-            flex flex-col
-            backdrop-blur-[8px]
-            transition-all duration-300
-            hover:-translate-y-4
-            hover:shadow-[0_20px_40px_rgba(185,179,220,0.2)]
-          "
-        >
+        key={card.id}
+        className="
+         w-full sm:w-full
+          min-h-[370px] sm:min-h-[460px]
+          mx-0 sm:mx-auto
+        bg-transparent
+        border-2 border-[#B9B3DC]
+        rounded-[8px]
+        p-5 sm:p-6
+        flex flex-col
+
+        transition-all duration-300
+        md:hover:-translate-y-4
+        md:hover:shadow-[0_20px_40px_rgba(185,179,220,0.2)]
+      "
+
+      >
+
           <span className="font-inter text-[#5604AD] text-[64px] leading-none mb-12">
             {card.id}
           </span>
 
-          <h3 className="font-inter text-[#1A1A1A] text-[28px] leading-[1.15] mb-5 whitespace-pre-line font-medium">
+          <h3
+          className="
+            font-inter text-[#1A1A1A]
+            text-[22px] sm:text-[24px] lg:text-[28px]
+            leading-[1.35] lg:leading-[1.15]
+            mb-5
+            font-medium
+          "
+        >
             {card.title}
           </h3>
 
@@ -408,20 +429,26 @@ const Karusel = () => {
       </div>
 
       {/* ===== Карусель ===== */}
-      <div className="relative overflow-hidden pl-[85px] carousel-overflow-container">
-      <div className="animate-infinite-scroll flex gap-8">
+      <div className="relative overflow-hidden pl-0 md:pl-[85px] carousel-overflow-container group">
+      <div className="animate-infinite-scroll flex gap-8 w-max group-hover:[animation-play-state:paused]">
 
           {[...allFeaturesData, ...allFeaturesData].map((item, idx) => (
             <div
-              key={idx}
-              className="
-                relative w-[628px] h-[440px]
-                rounded-[28px]
-                overflow-hidden
-                flex-shrink-0
-                group
-              "
-            >
+            key={idx}
+            className="
+              relative
+              w-[100vw] h-[420px]
+              sm:w-[360px] sm:h-[400px]
+              md:w-[628px] md:h-[440px]
+
+              rounded-[28px]
+              overflow-hidden
+              flex-shrink-0
+              snap-start
+              group
+            "
+          >
+
               {/* Фон */}
               <img
                 src={item.img}
@@ -436,18 +463,26 @@ const Karusel = () => {
               />
 
               {/* Затемнение */}
-              <div className="absolute inset-0 bg-black/35" />
+              <div
+              className="
+                absolute inset-0
+                bg-gradient-to-t
+                from-black/60 via-black/25 to-transparent
+              "
+            />
 
               {/* Заголовок */}
               <div className="relative z-10 p-10">
                 <h3
-                  className="
-                    font-inter font-semibold
-                    text-white text-[32px]
-                    leading-tight
-                    max-w-[360px]
-                  "
-                >
+                className="
+                  font-inter font-semibold
+                  text-white
+                  text-[22px] sm:text-[26px] md:text-[32px]
+                  leading-[1.25]
+                  max-w-[90%] md:max-w-[360px]
+                "
+              >
+
                   {item.title}
                 </h3>
               </div>
@@ -457,7 +492,7 @@ const Karusel = () => {
                 <div
                   className="
                     absolute bottom-0 left-0 w-full
-                    bg-white/15 backdrop-blur-md
+                    bg-white/30 backdrop-blur-md
                     px-8 py-10
                     rounded-b-[28px]
                   "
@@ -482,7 +517,6 @@ const Karusel = () => {
   );
 };
 const Start = () => {
-  // 1. Defined the missing handler
   const handleRedirect = () => {
     window.open(AUTH_URL);
   };
@@ -490,11 +524,15 @@ const Start = () => {
   return (
     <section className="w-full bg-white flex justify-center py-0 overflow-hidden">
       <div
-        className="relative w-full max-w-[1920px] h-[700px] md:h-[850px] overflow-hidden"
+        className="
+          relative w-full max-w-[1920px]
+          h-[520px] sm:h-[600px] md:h-[850px]
+          overflow-hidden
+        "
+
         style={{ backgroundColor: '#5603AD' }}
       >
-        {/* ===== DECORATIVE CYLINDERS (BACKGROUND) ===== */}
-        <div className="absolute inset-0 pointer-events-none z-0">
+        <div className="absolute inset-0 pointer-events-none z-0 hidden md:block">
           <div
             className="absolute w-[200px] h-[680px] rounded-[160px] opacity-50"
             style={{
@@ -515,25 +553,22 @@ const Start = () => {
           />
         </div>
 
-        {/* ===== TOP WAVE ===== */}
         <svg
           viewBox="0 0 1920 260"
           preserveAspectRatio="none"
-          className="absolute top-0 left-0 w-full h-[180px] md:h-[260px] z-10"
+          className="absolute top-0 left-0 w-full h-[120px] sm:h-[150px] md:h-[260px] z-10"
         >
           <path d="M0,0 H1920 V90 Q960,300 0,90 Z" fill="#F0FFF1" />
         </svg>
 
-        {/* ===== BOTTOM WAVE ===== */}
         <svg
           viewBox="0 0 1920 260"
           preserveAspectRatio="none"
-          className="absolute bottom-0 left-0 w-full h-[180px] md:h-[260px] z-10"
+          className="absolute bottom-0 left-0 w-full h-[120px] sm:h-[150px] md:h-[260px] z-10"
         >
           <path d="M0,260 H1920 V170 Q960,-40 0,170 Z" fill="#ffffff" />
         </svg>
 
-        {/* ===== CONTENT ===== */}
         <div className="relative z-20 h-full flex flex-col items-center justify-center text-center text-white px-6">
           <div className="mb-6 px-6 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm font-medium">
             Бесплатный доступ на 14 дней
@@ -542,7 +577,7 @@ const Start = () => {
           <h1 className="
           font-enthalpy
           uppercase
-          text-3xl md:text-[52px]
+          text-[22px] sm:text-[26px] md:text-[52px]
           leading-tight
           mb-6
           max-w-4xl
@@ -551,125 +586,174 @@ const Start = () => {
             Начните управление командой <br className="hidden md:block" /> уже сегодня
           </h1>
 
-          <p className="text-white/80 text-base md:text-lg mb-10 max-w-2xl">
+          <p className="text-white/80 text-[14px] sm:text-[15px] md:text-lg mb-10 max-w-2xl">
             Найм, адаптация, оценка и развитие сотрудников <br className="hidden md:block" />
             в <span className="text-white font-semibold underline decoration-purple-400">business.talim</span>
           </p>
 
           <button 
-            onClick={handleRedirect}
-            className="w-full max-w-[240px] h-[56px] bg-white text-[#5603AD] rounded-xl font-bold text-lg transition-all hover:bg-purple-50 active:scale-95 shadow-lg cursor-pointer"
-          >
-            Получить доступ
-          </button>
+          onClick={handleRedirect}
+          className="
+            w-full
+            max-w-[200px] sm:max-w-[220px] md:max-w-[240px]
+            h-[44px] sm:h-[48px] md:h-[56px]
+            text-[15px] sm:text-[16px] md:text-lg
+            bg-white
+            text-[#5603AD]
+            rounded-xl
+            font-bold
+            transition-all
+            hover:bg-purple-50
+            active:scale-95
+            shadow-lg
+            cursor-pointer
+          "
+        >
+          Получить доступ
+        </button>
+
         </div>
       </div>
     </section>
   );
 };
+
+
+const ReviewCard = ({ r }) => {
+  return (
+    <div
+      className="
+        relative flex-shrink-0
+        w-[264px] md:w-[1058px]
+        min-h-[440px] md:h-[515px]
+        bg-white
+        border-2 border-[#C1B3E3]
+        rounded-[8px] md:rounded-[40px]
+        p-4 md:p-8
+        pb-[140px] md:pb-8
+        flex flex-col md:flex-row
+        gap-6
+      "
+    >
+      {/* ===== КРУГИ СПРАВА СВЕРХУ ===== */}
+      <div className="absolute top-0 right-0 w-[220px] h-[220px] overflow-hidden pointer-events-none hidden md:block">
+        {[...Array(6)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute border border-[#5604AD] rounded-full"
+            style={{
+              width: `${(i + 1) * 70}px`,
+              height: `${(i + 1) * 70}px`,
+              top: '-35px',
+              right: '-35px',
+              opacity: 1 - i * 0.15,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* ================= LEFT / PHOTO ================= */}
+      <div className="relative w-full md:w-[320px] flex-shrink-0">
+        {/* DESKTOP PHOTO */}
+        <div className="hidden md:block w-[300px] h-[360px] rounded-[32px] overflow-hidden">
+          <img
+            src={r.imageDesktop}
+            alt={r.name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* DESKTOP NAME */}
+        <div className="hidden md:block mt-6 pl-2">
+          <div className="text-[22px] font-bold text-[#1A1A1A]">
+            {r.name}
+          </div>
+          <div className="text-[14px] text-[#9CA3AF] mt-1">
+            {r.role}
+          </div>
+        </div>
+
+        {/* MOBILE PHOTO + NAME (BOTTOM LEFT) */}
+        <div className="absolute bottom-4 left-4 md:hidden flex items-center gap-3">
+          <div className="w-[64px] h-[64px] rounded-[8px] overflow-hidden">
+            <img
+              src={r.imageMobile}
+              alt={r.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          <div>
+            <div className="text-[14px] font-bold text-[#1A1A1A]">
+              {r.name}
+            </div>
+            <div className="text-[12px] text-[#9CA3AF]">
+              {r.role}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ================= RIGHT / TEXT ================= */}
+      <div
+        className="
+          relative
+          w-full
+          md:max-w-[560px]
+          md:ml-auto
+          border-2 border-[#C1B3E3]
+          rounded-[8px] md:rounded-[32px]
+          p-4 md:p-12
+          flex flex-col justify-center
+        "
+      >
+        {/* QUOTES */}
+        <img
+          src="/images/Vector.png"
+          alt="quotes"
+          className="absolute top-4 right-4 w-[36px] md:w-[56px]"
+        />
+
+        <h3 className="text-[18px] md:text-[32px] font-bold text-[#1A1A1A] mb-4">
+          {r.title}
+        </h3>
+
+        <p className="text-[14px] md:text-[18px] text-[#4B5563] leading-relaxed">
+          {r.text}
+        </p>
+      </div>
+    </div>
+  );
+};
+
+/* ===================== SECTION ===================== */
 const Otz = () => {
   return (
-    <section className="py-32 bg-white overflow-hidden">
-      {/* ===== Заголовок секции ===== */}
-      <div className="
-      px-4 md:px-20 mb-20 max-w-[1440px] mx-auto
-      flex flex-col md:flex-row gap-4 md:gap-0
-    ">
+    <section className="py-20 md:py-32 bg-white overflow-hidden z-10">
 
-        <h2 className="font-enthalpy text-[80px] uppercase text-[#1A1A1A] leading-none tracking-tight">
+      {/* Заголовок */}
+      <div className="px-4 md:px-20 mb-14 md:mb-20 max-w-[1440px] mx-auto flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+        <h2 className="font-enthalpy uppercase text-[42px] md:text-[80px] leading-none">
           Отзывы
         </h2>
 
-        <p className="
-        text-[#7A7A7A]
-        max-w-full md:max-w-[320px]
-        text-[16px]
-        font-inter
-        leading-tight
-      ">
-
+        <p className="text-[#7A7A7A] text-[14px] md:text-[16px] max-w-[320px] md:text-right">
           Что говорят компании, которые уже трансформировали свои процессы
         </p>
       </div>
 
-      {/* ===== Обертка для анимации ===== */}
-      <div className="reviews-overflow-container">
-        <div className="animate-reviews gap-8 px-8 md:px-20">
+      <div className="reviews-overflow-container overflow-hidden">
+        <div className="animate-reviews flex gap-6 md:gap-8 px-4 md:px-20">
           {[...reviewsData, ...reviewsData].map((r, idx) => (
-            <div
-              key={idx}
-              className="flex-shrink-0 flex items-center bg-white border-2 border-[#C1B3E3] rounded-[40px] p-8"
-              style={{ width: '1058px', height: '515px' }}
-            >
-              {/* Левая часть */}
-              <div className="flex flex-col items-center w-[300px] mr-8 flex-shrink-0">
-                <div className="w-[280px] h-[320px] rounded-[30px] overflow-hidden mb-6">
-                  <img
-                    src={r.image}
-                    alt={r.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="w-full pl-4">
-                  <div className="text-[22px] font-bold text-[#1A1A1A] font-inter">
-                    {r.name}
-                  </div>
-                  <div className="text-[14px] text-[#9CA3AF] font-inter mt-1">
-                    {r.role}
-                  </div>
-                </div>
-              </div>
-
-              {/* Правая часть */}
-              <div className="flex-1 h-full border-2 border-[#C1B3E3] rounded-[32px] p-12 relative flex flex-col justify-center">
-                
-                {/* Декор круги */}
-                <div className="absolute top-0 right-0 w-64 h-64 overflow-hidden pointer-events-none opacity-40">
-                  {[...Array(6)].map((_, i) => (
-                    <div
-                      key={i}
-                      className="absolute border border-[#5604AD] rounded-full"
-                      style={{
-                        width: `${(i + 1) * 80}px`,
-                        height: `${(i + 1) * 80}px`,
-                        top: '-40px',
-                        right: '-40px',
-                        opacity: 1 - i * 0.15,
-                      }}
-                    />
-                  ))}
-                </div>
-
-                {/* Кавычки */}
-                <div className="absolute top-12 right-12 pointer-events-none">
-                  <img
-                    src="/images/Vector.png"
-                    alt="quotes"
-                    className="w-[68px] opacity-80"
-                  />
-                </div>
-
-                <h3 className="text-[32px] font-bold text-[#1A1A1A] font-inter mb-6 pr-10">
-                  {r.title}
-                </h3>
-
-                <p className="text-[18px] text-[#4B5563] leading-relaxed font-inter font-light">
-                  {r.text}
-                </p>
-              </div>
-            </div>
+            <ReviewCard key={idx} r={r} />
           ))}
         </div>
       </div>
+
     </section>
   );
 };
-
 const Service = ({ cards }) => {
-  
-  
-
   return (
     <section className="bg-white font-inter pt-20 md:pt-[120px] pb-20">
       <div className="px-6 md:px-[110px] max-w-[1440px] mx-auto">
@@ -752,22 +836,93 @@ const Service = ({ cards }) => {
   );
 };
 
+const Footer = () => {
+  return (
+    <footer className="bg-[#111] text-white pt-32 pb-16 px-8 md:px-[10%] relative overflow-hidden">
+        {/* Изгиб сверху */}
+        <div className="absolute top-0 left-0 w-full h-24 bg-white rounded-b-[100%] scale-x-110"></div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
+          
+          {/* О продукте */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-bold text-lg">О продукте</h4>
+            <p className="text-gray-400 text-sm leading-relaxed max-w-[240px]">
+              Платформа для управления талантами, оценки компетенций и автоматизации HR-процессов.
+            </p>
 
+            <div className="mt-4">
+              <span className="block text-gray-500 mb-4 text-xs uppercase tracking-widest">
+                Соцсети
+              </span>
+              <div className="flex gap-5 items-center opacity-80">
+                <a href="#" className="hover:opacity-100 transition">
+                  <img src="/images/Instagram.png" alt="Instagram" className="w-6 h-6" />
+                </a>
+                <a href="#" className="hover:opacity-100 transition">
+                  <img src="/images/telegram.png" alt="Telegram" className="w-6 h-6" />
+                </a>
+                <a href="#" className="hover:opacity-100 transition">
+                  <img src="/images/Linkedin.png" alt="LinkedIn" className="w-6 h-6" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Продукт */}
+          <div className="flex flex-col gap-4">
+            <h4 className="font-bold text-lg">Продукт</h4>
+            <nav className="flex flex-col gap-3 text-sm text-gray-400">
+              <a href="#" className="hover:text-white transition">Возможности</a>
+              <a href="#" className="hover:text-white transition">Отзывы</a>
+              <a href="#" className="hover:text-white transition">О сервисе</a>
+              <a href="#" className="hover:text-white transition">FAQ</a>
+            </nav>
+          </div>
+
+          {/* Ресурсы */}
+          <div className="flex flex-col gap-4">
+            <h4 className="font-bold text-lg">Ресурсы</h4>
+            <nav className="flex flex-col gap-3 text-sm text-gray-400">
+              <a href="#" className="hover:text-white transition">Блог</a>
+              <a href="#" className="hover:text-white transition">Документация</a>
+              <a href="#" className="hover:text-white transition">API</a>
+              <a href="#" className="hover:text-white transition">Поддержка</a>
+            </nav>
+          </div>
+
+          {/* Контакты */}
+          <div className="flex flex-col gap-4">
+            <h4 className="font-bold text-lg">Контакты</h4>
+            <div className="text-sm text-gray-400 flex flex-col gap-3">
+              <a href="mailto:hello@business.talim" className="hover:text-white transition">
+                hello@business.talim
+              </a>
+              <a href="tel:+7XXX-XXX-XX-XX" className="hover:text-white transition">
+                +7 (XXX) XXX-XX-XX
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 uppercase tracking-[0.3em]">
+          © 2026 talim business. all rights reserved.
+        </div>
+      </footer>
+  );
+};
 
 export default function Home() {
   return (
     <>
       <Hero />
-      {/* <img
-        src="/images/girl.png"
-        className="absolute right-[-60px] top-[-20px] z-0"
-      /> */}
       <Problem />
       <Karusel />
       <Start />
       <Otz />
       <Service />
+      {/* 2. Call it with a Capital Letter */}
+      <Footer />
     </>
   );
 }
