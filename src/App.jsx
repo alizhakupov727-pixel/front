@@ -720,7 +720,7 @@ const ReviewCard = ({ r }) => {
       </div>
     </div>
   );
-};
+};  
 /* ===================== SECTION ===================== */
 const Otz = () => {
   return (
@@ -838,7 +838,82 @@ const Service = ({ cards }) => {
   );
 };
 
+const Footer = () => {
+  return (
+    <footer className="bg-[#111] text-white pt-32 pb-16 px-8 md:px-[10%] relative overflow-hidden">
+      {/* Изгиб сверху (Кривая линия) */}
+      <div className="absolute top-0 left-0 w-full h-24 bg-white rounded-b-[100%] scale-x-110"></div>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
+        
+        {/* О продукте */}
+        <div className="flex flex-col gap-6">
+          <h4 className="font-bold text-lg">О продукте</h4>
+          <p className="text-gray-400 text-sm leading-relaxed max-w-[240px]">
+            Платформа для управления талантами, оценки компетенций и автоматизации HR-процессов.
+          </p>
+
+          <div className="mt-4">
+            <span className="block text-gray-500 mb-4 text-xs uppercase tracking-widest">
+              Соцсети
+            </span>
+            <div className="flex gap-5 items-center opacity-80">
+              <a href="#" className="hover:opacity-100 transition-opacity">
+                <img src="/images/Instagram.png" alt="Instagram" className="w-6 h-6 object-contain" />
+              </a>
+              <a href="#" className="hover:opacity-100 transition-opacity">
+                <img src="/images/telegram.png" alt="Telegram" className="w-6 h-6 object-contain" />
+              </a>
+              <a href="#" className="hover:opacity-100 transition-opacity">
+                <img src="/images/Linkedin.png" alt="LinkedIn" className="w-6 h-6 object-contain" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Продукт */}
+        <div className="flex flex-col gap-4">
+          <h4 className="font-bold text-lg">Продукт</h4>
+          <nav className="flex flex-col gap-3 text-sm text-gray-400">
+            <a href="#" className="hover:text-white transition-colors">Возможности</a>
+            <a href="#" className="hover:text-white transition-colors">Отзывы</a>
+            <a href="#" className="hover:text-white transition-colors">О сервисе</a>
+            <a href="#" className="hover:text-white transition-colors">FAQ</a>
+          </nav>
+        </div>
+
+        {/* Ресурсы */}
+        <div className="flex flex-col gap-4">
+          <h4 className="font-bold text-lg">Ресурсы</h4>
+          <nav className="flex flex-col gap-3 text-sm text-gray-400">
+            <a href="#" className="hover:text-white transition-colors">Блог</a>
+            <a href="#" className="hover:text-white transition-colors">Документация</a>
+            <a href="#" className="hover:text-white transition-colors">API</a>
+            <a href="#" className="hover:text-white transition-colors">Поддержка</a>
+          </nav>
+        </div>
+
+        {/* Контакты */}
+        <div className="flex flex-col gap-4">
+          <h4 className="font-bold text-lg">Контакты</h4>
+          <div className="text-sm text-gray-400 flex flex-col gap-3">
+            <a href="mailto:hello@business.talim" className="hover:text-white transition-colors">
+              hello@business.talim
+            </a>
+            <a href="tel:+70000000000" className="hover:text-white transition-colors">
+              +7 (XXX) XXX-XX-XX
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Копирайт */}
+      <div className="mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 uppercase tracking-[0.3em]">
+        © {new Date().getFullYear()} talim business. all rights reserved.
+      </div>
+    </footer>
+  );
+};
 
 
 export default function Home() {
@@ -854,6 +929,7 @@ export default function Home() {
       <Start />
       <Otz />
       <Service />
+      <Footer />
     </>
   );
 }
