@@ -77,7 +77,7 @@ const reviewsData = [
     text: "С talim мы сократили время до 10 дней благодаря автоматизации подбора и умной фильтрации кандидатов. Рекомендую!",
     imageDesktop: "/images/umit-s889jHYei5s-unsplash 1.png",
     imageMobile: "/images/otz2.png",
-    photoStyles: "left-[-20px] bottom-[-50px] w-[180px] z-30" 
+    photoStyles: "left-[-20px] bottom-[-10px] w-[150px] z-30" 
   }
 ];
 
@@ -623,98 +623,72 @@ const ReviewCard = ({ r }) => {
   return (
     <div
       className="
-        relative flex-shrink-0
-        w-[264px] md:w-[1058px]
-        min-h-[440px] md:h-[515px]
+        relative
+        flex-shrink-0
+        w-[280px] md:w-[1058px]
+        min-h-[520px] md:h-[515px] 
         bg-white
-        border-2 border-[#C1B3E3]
-        rounded-[8px] md:rounded-[40px]
+        border border-[#C1B3E3]
+        rounded-[12px] md:rounded-[40px]
         p-4 md:p-8
-        pb-[140px] md:pb-8
         flex flex-col md:flex-row
-        gap-6
+        overflow-hidden
       "
     >
-      {/* ===== КРУГИ СПРАВА СВЕРХУ ===== */}
-      <div className="absolute top-0 right-0 w-[220px] h-[220px] overflow-hidden pointer-events-none hidden md:block">
-        {[...Array(6)].map((_, i) => (
+      {/* КРУГИ ДЛЯ ДЕКОРА */}
+      <div className="absolute top-0 right-0 w-[140px] h-[140px] md:w-[250px] md:h-[250px] overflow-hidden pointer-events-none z-0">
+        {[...Array(8)].map((_, i) => (
           <div
             key={i}
             className="absolute border border-[#5604AD] rounded-full"
             style={{
-              width: `${(i + 1) * 70}px`,
-              height: `${(i + 1) * 70}px`,
-              top: '-35px',
-              right: '-35px',
-              opacity: 1 - i * 0.15,
+              width: `${(i + 1) * 40}px`,
+              height: `${(i + 1) * 40}px`,
+              top: '-20px',
+              right: '-20px',
+              opacity: 0.1,
             }}
           />
         ))}
       </div>
 
-      {/* ================= LEFT / PHOTO ================= */}
-      <div className="relative w-full md:w-[320px] flex-shrink-0">
-        {/* DESKTOP PHOTO */}
-        <div className="hidden md:block w-[300px] h-[360px] rounded-[32px] overflow-hidden">
+      {/* ЛЕВАЯ ЧАСТЬ (ТОЛЬКО ДЕСКТОП) */}
+      <div className="hidden md:flex flex-col w-[300px] flex-shrink-0 z-10">
+        <div className="w-[300px] h-[360px] rounded-[32px] overflow-hidden">
           <img
             src={r.imageDesktop}
             alt={r.name}
             className="w-full h-full object-cover"
           />
         </div>
-
-        {/* DESKTOP NAME */}
-        <div className="hidden md:block mt-6 pl-2">
-          <div className="text-[22px] font-bold text-[#1A1A1A]">
-            {r.name}
-          </div>
-          <div className="text-[14px] text-[#9CA3AF] mt-1">
-            {r.role}
-          </div>
-        </div>
-
-        {/* MOBILE PHOTO + NAME (BOTTOM LEFT) */}
-        <div className="absolute bottom-4 left-4 md:hidden flex items-center gap-3">
-          <div className="w-[64px] h-[64px] rounded-[8px] overflow-hidden">
-            <img
-              src={r.imageMobile}
-              alt={r.name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-
-          <div>
-            <div className="text-[14px] font-bold text-[#1A1A1A]">
-              {r.name}
-            </div>
-            <div className="text-[12px] text-[#9CA3AF]">
-              {r.role}
-            </div>
-          </div>
+        <div className="mt-6 pl-2">
+          <div className="text-[22px] font-bold text-[#1A1A1A]">{r.name}</div>
+          <div className="text-[14px] text-[#9CA3AF] mt-1">{r.role}</div>
         </div>
       </div>
 
-      {/* ================= RIGHT / TEXT ================= */}
+      {/* ПРАВАЯ ЧАСТЬ (ТЕКСТОВЫЙ БЛОК) */}
       <div
         className="
           relative
+          z-20
           w-full
-          md:max-w-[560px]
+          md:max-w-[550px]
           md:ml-auto
-          border-2 border-[#C1B3E3]
+          border border-[#C1B3E3]
           rounded-[8px] md:rounded-[32px]
-          p-4 md:p-12
-          flex flex-col justify-center
+          p-5 pb-28 md:p-12
+          flex flex-col
+          bg-white/50 backdrop-blur-[1px] md:bg-transparent
         "
       >
-        {/* QUOTES */}
         <img
           src="/images/Vector.png"
           alt="quotes"
-          className="absolute top-4 right-4 w-[36px] md:w-[56px]"
+          className="absolute top-4 right-4 w-[32px] md:w-[56px] opacity-90"
         />
 
-        <h3 className="text-[18px] md:text-[32px] font-bold text-[#1A1A1A] mb-4">
+        <h3 className="text-[20px] md:text-[32px] font-bold text-[#111827] leading-tight mb-3 pr-8">
           {r.title}
         </h3>
 
@@ -722,10 +696,31 @@ const ReviewCard = ({ r }) => {
           {r.text}
         </p>
       </div>
+
+      {/* МОБИЛЬНАЯ ВЕРСИЯ АВТОРА (АБСОЛЮТНОЕ ФОТО + ИМЯ) */}
+      <div className="md:hidden">
+        {/* Фотография: позиционируется через r.photoStyles */}
+        <div className={`absolute ${r.photoStyles ? r.photoStyles.replace('z-10', 'z-30') : 'bottom-0 left-0'} pointer-events-none`}>
+          <img
+            src={r.imageMobile}
+            alt={r.name}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+        
+        {/* Имя и роль для мобилки */}
+        <div className="relative z-40 text-right mt-6 pr-2">
+          <div className="text-[16px] font-bold text-[#111827] leading-tight">
+            {r.name}
+          </div>
+          <div className="text-[12px] text-[#6B7280] mt-1">
+            {r.role}
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
-
 /* ===================== SECTION ===================== */
 const Otz = () => {
   return (
@@ -742,7 +737,8 @@ const Otz = () => {
         </p>
       </div>
 
-      <div className="reviews-overflow-container overflow-hidden">
+      {/* КАРУСЕЛЬ — ВОТ ЕЁ НЕ ХВАТАЛО */}
+      <div className="overflow-hidden">
         <div className="animate-reviews flex gap-6 md:gap-8 px-4 md:px-20">
           {[...reviewsData, ...reviewsData].map((r, idx) => (
             <ReviewCard key={idx} r={r} />
@@ -753,6 +749,12 @@ const Otz = () => {
     </section>
   );
 };
+
+
+
+
+
+
 const Service = ({ cards }) => {
   return (
     <section className="bg-white font-inter pt-20 md:pt-[120px] pb-20">
@@ -836,93 +838,22 @@ const Service = ({ cards }) => {
   );
 };
 
-const Footer = () => {
-  return (
-    <footer className="bg-[#111] text-white pt-32 pb-16 px-8 md:px-[10%] relative overflow-hidden">
-        {/* Изгиб сверху */}
-        <div className="absolute top-0 left-0 w-full h-24 bg-white rounded-b-[100%] scale-x-110"></div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
-          
-          {/* О продукте */}
-          <div className="flex flex-col gap-6">
-            <h4 className="font-bold text-lg">О продукте</h4>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-[240px]">
-              Платформа для управления талантами, оценки компетенций и автоматизации HR-процессов.
-            </p>
 
-            <div className="mt-4">
-              <span className="block text-gray-500 mb-4 text-xs uppercase tracking-widest">
-                Соцсети
-              </span>
-              <div className="flex gap-5 items-center opacity-80">
-                <a href="#" className="hover:opacity-100 transition">
-                  <img src="/images/Instagram.png" alt="Instagram" className="w-6 h-6" />
-                </a>
-                <a href="#" className="hover:opacity-100 transition">
-                  <img src="/images/telegram.png" alt="Telegram" className="w-6 h-6" />
-                </a>
-                <a href="#" className="hover:opacity-100 transition">
-                  <img src="/images/Linkedin.png" alt="LinkedIn" className="w-6 h-6" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Продукт */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-bold text-lg">Продукт</h4>
-            <nav className="flex flex-col gap-3 text-sm text-gray-400">
-              <a href="#" className="hover:text-white transition">Возможности</a>
-              <a href="#" className="hover:text-white transition">Отзывы</a>
-              <a href="#" className="hover:text-white transition">О сервисе</a>
-              <a href="#" className="hover:text-white transition">FAQ</a>
-            </nav>
-          </div>
-
-          {/* Ресурсы */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-bold text-lg">Ресурсы</h4>
-            <nav className="flex flex-col gap-3 text-sm text-gray-400">
-              <a href="#" className="hover:text-white transition">Блог</a>
-              <a href="#" className="hover:text-white transition">Документация</a>
-              <a href="#" className="hover:text-white transition">API</a>
-              <a href="#" className="hover:text-white transition">Поддержка</a>
-            </nav>
-          </div>
-
-          {/* Контакты */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-bold text-lg">Контакты</h4>
-            <div className="text-sm text-gray-400 flex flex-col gap-3">
-              <a href="mailto:hello@business.talim" className="hover:text-white transition">
-                hello@business.talim
-              </a>
-              <a href="tel:+7XXX-XXX-XX-XX" className="hover:text-white transition">
-                +7 (XXX) XXX-XX-XX
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 uppercase tracking-[0.3em]">
-          © 2026 talim business. all rights reserved.
-        </div>
-      </footer>
-  );
-};
 
 export default function Home() {
   return (
     <>
       <Hero />
+      {/* <img
+        src="/images/girl.png"
+        className="absolute right-[-60px] top-[-20px] z-0"
+      /> */}
       <Problem />
       <Karusel />
       <Start />
       <Otz />
       <Service />
-      {/* 2. Call it with a Capital Letter */}
-      <Footer />
     </>
   );
 }
