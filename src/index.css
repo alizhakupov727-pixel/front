@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 @layer base {
   @font-face { font-family: 'Inter'; src: url('/fonts/Inter_18pt-ExtraLight.ttf') format('truetype'); font-weight: 200; font-style: normal; font-display: swap; }
   @font-face { font-family: 'Inter'; src: url('/fonts/Inter_18pt-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -21,11 +22,14 @@
   display: flex !important;
   width: max-content !important;
   will-change: transform;
+}
+
+.md\:animate-infinite-scroll {
   animation: infinite-scroll 60s linear infinite !important;
 }
 
 .md\:animate-reviews {
-  animation: infinite-scroll 40s linear infinite !important;
+  animation: infinite-scroll 45s linear infinite !important;
 }
 
 .carousel-overflow-container:hover .md\:animate-infinite-scroll,
@@ -35,21 +39,14 @@
   animation-play-state: paused !important;
 }
 
-
 .carousel-overflow-container,
 .reviews-overflow-container {
   position: relative;
   width: 100%;
-  overflow: hidden; 
-  touch-action: pan-x; 
-}
-
-@media (max-width: 767px) {
-  .carousel-overflow-container,
-  .reviews-overflow-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }

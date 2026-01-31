@@ -359,59 +359,30 @@ const Problem = () => {
 const Karusel = () => {
   return (
     <section className="relative py-32 bg-[#F0FFF1] overflow-hidden">
-      
       <div className="max-w-[1440px] mx-auto px-4 md:px-[120px] mb-20">
         <h2 className="font-enthalpy uppercase text-[#1A1A1A] text-[clamp(48px,6vw,76px)] leading-[1.0]">
           Все для команды в одном месте
         </h2>
       </div>
 
-      <div className="carousel-overflow-container relative">
-        <div 
-          className="
-            flex gap-8 w-max
-            /* Мобилка: скролл пальцем */
-            overflow-x-auto snap-x snap-mandatory no-scrollbar px-4
-            /* ПК (md): отключаем overflow и запускаем анимацию */
-            md:overflow-visible md:px-[85px] md:animate-infinite-scroll
-          "
-        >
+      <div className="carousel-overflow-container no-scrollbar">
+        <div className="flex gap-8 w-max md:animate-infinite-scroll px-4 md:px-[85px]">
           {[...allFeaturesData, ...allFeaturesData].map((item, idx) => (
             <div
               key={idx}
-              className="
-                relative
-                w-[85vw] h-[420px] 
-                sm:w-[360px] sm:h-[400px]
-                md:w-[628px] md:h-[440px]
-                rounded-[28px]
-                overflow-hidden
-                flex-shrink-0
-                snap-center
-                group
-                cursor-pointer
-              "
+              className="relative w-[85vw] h-[420px] sm:w-[360px] sm:h-[400px] md:w-[628px] md:h-[440px] rounded-[28px] overflow-hidden flex-shrink-0 group cursor-pointer"
             >
               <img
                 src={item.img}
                 alt={item.title}
-                className="
-                  absolute inset-0
-                  w-full h-full
-                  object-cover
-                  transition-transform duration-700
-                  group-hover:scale-110 
-                "
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent" />
-
               <div className="relative z-10 p-6 md:p-10">
                 <h3 className="font-inter font-semibold text-white text-[22px] sm:text-[26px] md:text-[32px] leading-[1.25] max-w-[90%] md:max-w-[360px]">
                   {item.title}
                 </h3>
               </div>
-
               {item.text && (
                 <div className="absolute bottom-0 left-0 w-full bg-white/30 backdrop-blur-md px-6 py-8 md:px-8 md:py-10 rounded-b-[28px]">
                   <p className="font-inter text-white/90 text-[14px] md:text-[16px] leading-relaxed font-light max-w-[520px]">
@@ -637,18 +608,10 @@ const Otz = () => {
         </p>
       </div>
 
-      <div className="reviews-overflow-container relative">
-        <div 
-          className="
-            flex gap-6 md:gap-8 
-            /* Мобилка: скролл пальцем */
-            overflow-x-auto snap-x snap-mandatory no-scrollbar px-4
-            /* ПК: отключаем скролл, включаем анимацию из CSS */
-            md:overflow-visible md:px-20 md:animate-reviews
-          "
-        >
+      <div className="reviews-overflow-container no-scrollbar">
+        <div className="flex gap-6 md:gap-8 w-max md:animate-reviews px-4 md:px-20">
           {[...reviewsData, ...reviewsData].map((r, idx) => (
-            <div key={idx} className="snap-center flex-shrink-0">
+            <div key={idx} className="flex-shrink-0">
                <ReviewCard r={r} />
             </div>
           ))}
