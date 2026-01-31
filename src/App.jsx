@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-
+import React, { useState } from 'react';
 const card = [
     { 
       iconImg: '/icons/GitPullRequest.svg',
@@ -145,113 +145,136 @@ const reviewsData = [
 
 
 const Hero = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const handleRedirect = () => {
     window.location.href = AUTH_URL;
   };
 
+  const navLinks = [
+    { name: 'О сервисе', href: '#about' },
+    { name: 'Проблема', href: '#problem' },
+    { name: 'Что получаете', href: '#features' },
+    { name: 'Отзывы', href: '#reviews' },
+  ];
+
   return (
     <section
-  className="relative w-full overflow-hidden min-h-[420px] md:min-h-[900px]"
-  style={{
-    background: "linear-gradient(45deg, #5706AE 10%, #8265C6 57%, #F0FFF1 100%)",
-  }}
->
-  <div className="relative max-w-[1440px] mx-auto h-full">
+      className="relative w-full overflow-hidden min-h-[420px] md:min-h-[900px]"
+      style={{
+        background: "linear-gradient(45deg, #5706AE 10%, #8265C6 57%, #F0FFF1 100%)",
+      }}
+    >
+      <div className="relative max-w-[1440px] mx-auto h-full">
+        <nav className="relative z-[100] h-[64px] md:h-[96px] flex items-center justify-between px-[16px] md:px-[100px]">
+          <div className="font-ubuntu text-white text-[24px] md:text-[36px] font-extrabold">
+            talim
+          </div>
 
-    <nav className="relative z-50 h-[64px] md:h-[96px] flex items-center justify-between px-[16px] md:px-[100px]">
-      <div className="font-ubuntu text-white text-[24px] md:text-[36px] font-extrabold">
-        talim
-      </div>
+          <div className="hidden md:flex items-center gap-[20px] font-inter text-[18px] text-white/90">
+            {navLinks.map((link) => (
+              <a key={link.name} href={link.href} className="hover:text-white transition">
+                {link.name}
+              </a>
+            ))}
+            <button
+              onClick={handleRedirect}
+              className="ml-[20px] bg-[#9333EA] hover:bg-[#2F2F31] transition px-[39px] py-[9px] rounded-[8px] text-white"
+            >
+              Получить доступ
+            </button>
+          </div>
 
-      <div className="hidden md:flex items-center gap-[20px] font-inter text-[18px] text-white/90">
-        <a href="#" className="hover:text-white transition">О сервисе</a>
-        <a href="#" className="hover:text-white transition">Проблема</a>
-        <a href="#" className="hover:text-white transition">Что получаете</a>
-        <a href="#" className="hover:text-white transition">Отзывы</a>
+          <button 
+            className="md:hidden text-white p-2 z-[110]" 
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? (
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
+          </button>
 
-        <button
-          onClick={handleRedirect}
-          className="ml-[20px] bg-[#9333EA] hover:bg-[#2F2F31] transition px-[39px] py-[9px] rounded-[8px] text-white"
-        >
-          Получить доступ
-        </button>
-      </div>
+          <div className={`
+            fixed inset-0 bg-[#5706AE] z-[105] flex flex-col items-center justify-center gap-8 transition-transform duration-500 md:hidden
+            ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}
+          `}>
+            {navLinks.map((link) => (
+              <a 
+                key={link.name} 
+                href={link.href} 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-white text-[28px] font-inter font-medium"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+        </nav>
 
-      <button className="md:hidden text-white">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
-    </nav>
+        <div className="relative z-40 px-[16px] md:px-[100px] pt-[30px] md:pt-[120px]">
+          <div className="max-w-[650px] w-full md:w-auto relative">
+            <h1 className="font-inter font-bold text-white text-[20px] min-[359px]:text-[24px] md:text-[54px] leading-tight max-w-[85%] md:max-w-none">
+              Единая платформа для <br className="max-[610px]:block hidden" /> управления командой
+            </h1>
+            <p className="font-inter text-white/90 text-[11px] min-[359px]:text-[12px] md:text-[18px] mt-3 md:mt-5 leading-relaxed max-w-[75%] md:max-w-none">
+              Business.talim - платформа для автоматизации HR-процессов, оценки 
+              компетенций и развития сотрудников, обучения команд. Всё, что 
+              нужно вашей команде, в одном месте.
+            </p>
+            <button
+              onClick={handleRedirect}
+              className="relative z-50 mt-6 md:mt-10 px-[12px] py-[6px] min-[359px]:px-[15px] min-[359px]:py-[8px] md:px-[43px] md:py-[12px] bg-[#9333EA] hover:bg-[#7E22CE] text-white text-[14px] min-[359px]:text-[16px] md:text-[20px] font-bold rounded-[8px] shadow-lg transition"
+            >
+              Получить доступ
+            </button>
+          </div>
+        </div>
 
-    <div className="relative z-40 px-[16px] md:px-[100px] pt-[30px] md:pt-[120px]">
-      <div className="max-w-[650px] w-full md:w-auto relative">
-        <h1 className="
-          font-inter font-bold text-white
-          /* 20px для узких (<359px), 24px для обычных, 54px для десктопа */
-          text-[20px] min-[359px]:text-[24px] md:text-[54px]
-          leading-tight max-w-[85%] md:max-w-none
-        ">
-          Единая платформа для управления командой
-        </h1>
+        <div className="
+        absolute z-20 
+        right-[-15px] md:right-[-50px] 
+        
+        md:top-[90px] 
+        top-[40px] 
+        max-[460px]:top-[100px]  
+        max-[430px]:top-[100px]  
 
-        <p className="
-          font-inter text-white/90
-          /* 11px для узких, 12px для обычных */
-          text-[11px] min-[359px]:text-[12px] md:text-[18px]
-          mt-3 md:mt-5 leading-relaxed max-w-[75%] md:max-w-none
-        ">
-          Business.talim - платформа для автоматизации HR-процессов, оценки 
-          компетенций и развития сотрудников, обучения команд. Всё, что 
-          нужно вашей команде, в одном месте.
-        </p>
-
-        <button
-          onClick={handleRedirect}
+        max-[430px]:right-[-20px]   
+        max-[400px]:right-[-30px]   
+      ">
+        <img
+          src="/images/girl.png"
+          alt="girl"
           className="
-            relative z-50
-            mt-6 md:mt-10
-            /* Кнопка компактнее на <359px, на остальных — как была */
-            px-[12px] py-[6px] min-[359px]:px-[15px] min-[359px]:py-[8px] md:px-[43px] md:py-[12px]
-            bg-[#9333EA] hover:bg-[#7E22CE]
-            text-white text-[14px] min-[359px]:text-[16px] md:text-[20px]
-            font-bold rounded-[8px]
-            shadow-lg transition
+            h-auto select-none pointer-events-none
+            /* Размер (Width) */
+            md:w-[700px]           
+            w-[300px]              
+            max-[460px]:w-[230px]  
+            max-[430px]:w-[230px]  
           "
-        >
-          Получить доступ
-        </button>
+        />
       </div>
-    </div>
 
-    <div className="absolute top-[65px] right-[-15px] md:top-[80px] md:right-[-50px] z-20">
-      <img
-        src="/images/girl.png"
-        alt="girl"
-        className="w-[260px] min-[359px]:w-[300px] md:w-[700px] h-auto select-none pointer-events-none"
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <div className="absolute top-[40px] left-[200px] w-[180px] h-[650px] bg-gradient-to-b from-white/30 to-transparent rounded-[100px] rotate-[-40deg] opacity-30" />
+          <div className="absolute top-[40px] left-[760px] w-[180px] h-[650px] bg-gradient-to-b from-white/30 to-transparent rounded-[100px] rotate-[-40deg] opacity-20" />
+        </div>
+      </div>
+
+      <div
+        className="absolute left-1/2 -translate-x-1/2 bg-[#F0FFF1] z-30 bottom-[-485px] min-[359px]:bottom-[-460px] md:bottom-[-620px] w-[1200px] md:w-[2500px] h-[520px] md:h-[700px]"
+        style={{ borderRadius: '100% 100% 0 0' }}
       />
-    </div>
-
-    <div className="pointer-events-none absolute inset-0 z-10">
-      <div className="absolute top-[40px] left-[200px] w-[180px] h-[650px] bg-gradient-to-b from-white/30 to-transparent rounded-[100px] rotate-[-40deg] opacity-30" />
-      <div className="absolute top-[40px] left-[760px] w-[180px] h-[650px] bg-gradient-to-b from-white/30 to-transparent rounded-[100px] rotate-[-40deg] opacity-20" />
-    </div>
-  </div>
-
-  <div
-    className="
-      absolute left-1/2 -translate-x-1/2 bg-[#F0FFF1] 
-      z-30
-      /* Опускаем дугу ниже на совсем маленьких экранах */
-      bottom-[-485px] min-[359px]:bottom-[-460px] md:bottom-[-620px]
-      w-[1200px] md:w-[2500px] h-[520px] md:h-[700px]
-    "
-    style={{ borderRadius: '100% 100% 0 0' }}
-  />
-</section>
+    </section>
   );
 };
-
 
 
 const Problem = () => {
@@ -299,7 +322,6 @@ const Problem = () => {
         ml-3
       "
     >
-
         Большинство компаний сталкиваются с одними и теми же
         вызовами в управлении персоналом
       </p>
