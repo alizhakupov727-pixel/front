@@ -67,7 +67,6 @@ const reviewsData = [
     text: "порядок в оценке команды из 40+ разработчиков. Теперь я вижу реальные компетенции каждого сотрудника и могу планировать развитие на основе данных, а не интуиции.",
     imageDesktop: "/images/image 1.png",
     imageMobile: "/images/otz.png",
-    // Увеличиваем w и меняем bottom на 0, чтобы фото стояло на нижнем краю внешней рамки
     photoStyles: "left-[-20px] bottom-0 w-[180px] z-30" 
   },
   {
@@ -141,7 +140,6 @@ const reviewsData = [
     },
   ];
 
-  // === ССЫЛКА ДЛЯ ПЕРЕХОДА ===
   const AUTH_URL = "https://sso.tal.im/realms/master/protocol/openid-connect/auth?client_id=talim-react-admin&redirect_uri=https%3A%2F%2Ftest-business.tal.im%2Fhome&state=c1096d16-3773-4a4f-b9c5-91f9d7e571e1&response_mode=fragment&response_type=code&scope=openid&nonce=5a84e827-9628-4fe7-adfd-68143a4dc028&code_challenge=nZdhNE2kkJm2tpx0r9C5tzmh1PayySQBTtF2pq1dX-U&code_challenge_method=S256";
 
 
@@ -153,152 +151,104 @@ const Hero = () => {
 
   return (
     <section
-       className="
-    relative w-full overflow-hidden
-    min-h-[420px] md:min-h-[900px]
-  "
-      style={{
-        background:
-          "linear-gradient(45deg, #5706AE 10%, #8265C6 57%, #F0FFF1 100%)",
-      }}
-    >
-      {/* ================= CONTAINER ================= */}
-      <div className="relative max-w-[1440px] mx-auto h-full">
+  className="relative w-full overflow-hidden min-h-[420px] md:min-h-[900px]"
+  style={{
+    background: "linear-gradient(45deg, #5706AE 10%, #8265C6 57%, #F0FFF1 100%)",
+  }}
+>
+  <div className="relative max-w-[1440px] mx-auto h-full">
 
-        {/* ================= NAVBAR ================= */}
-        <nav className="relative z-50 h-[64px] md:h-[96px] flex items-center justify-between px-[16px] md:px-[100px]">
+    <nav className="relative z-50 h-[64px] md:h-[96px] flex items-center justify-between px-[16px] md:px-[100px]">
+      <div className="font-ubuntu text-white text-[24px] md:text-[36px] font-extrabold">
+        talim
+      </div>
 
+      <div className="hidden md:flex items-center gap-[20px] font-inter text-[18px] text-white/90">
+        <a href="#" className="hover:text-white transition">О сервисе</a>
+        <a href="#" className="hover:text-white transition">Проблема</a>
+        <a href="#" className="hover:text-white transition">Что получаете</a>
+        <a href="#" className="hover:text-white transition">Отзывы</a>
 
-          <div className="font-ubuntu text-white text-[24px] md:text-[36px] font-extrabold">
-            talim
-          </div>
+        <button
+          onClick={handleRedirect}
+          className="ml-[20px] bg-[#9333EA] hover:bg-[#2F2F31] transition px-[39px] py-[9px] rounded-[8px] text-white"
+        >
+          Получить доступ
+        </button>
+      </div>
 
-            <div className="hidden md:flex items-center gap-[20px] font-inter text-[18px] text-white/90">
-            <a href="#" className="hover:text-white transition">О сервисе</a>
-            <a href="#" className="hover:text-white transition">Проблема</a>
-            <a href="#" className="hover:text-white transition">Что получаете</a>
-            <a href="#" className="hover:text-white transition">Отзывы</a>
+      <button className="md:hidden text-white">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </nav>
 
-            <button
-              onClick={handleRedirect}
-              className="ml-[20px] bg-[#9333EA] hover:bg-[#2F2F31] transition px-[39px] py-[9px] rounded-[8px] text-white"
-            >
-              Получить доступ
-            </button>
-          </div>
+    <div className="relative z-40 px-[16px] md:px-[100px] pt-[30px] md:pt-[120px]">
+      <div className="max-w-[650px] w-full md:w-auto relative">
+        <h1 className="
+          font-inter font-bold text-white
+          /* 20px для узких (<359px), 24px для обычных, 54px для десктопа */
+          text-[20px] min-[359px]:text-[24px] md:text-[54px]
+          leading-tight max-w-[85%] md:max-w-none
+        ">
+          Единая платформа для управления командой
+        </h1>
 
-              <button className="md:hidden text-white">
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            </button>
+        <p className="
+          font-inter text-white/90
+          /* 11px для узких, 12px для обычных */
+          text-[11px] min-[359px]:text-[12px] md:text-[18px]
+          mt-3 md:mt-5 leading-relaxed max-w-[75%] md:max-w-none
+        ">
+          Business.talim - платформа для автоматизации HR-процессов, оценки 
+          компетенций и развития сотрудников, обучения команд. Всё, что 
+          нужно вашей команде, в одном месте.
+        </p>
 
-        </nav>
+        <button
+          onClick={handleRedirect}
+          className="
+            relative z-50
+            mt-6 md:mt-10
+            /* Кнопка компактнее на <359px, на остальных — как была */
+            px-[12px] py-[6px] min-[359px]:px-[15px] min-[359px]:py-[8px] md:px-[43px] md:py-[12px]
+            bg-[#9333EA] hover:bg-[#7E22CE]
+            text-white text-[14px] min-[359px]:text-[16px] md:text-[20px]
+            font-bold rounded-[8px]
+            shadow-lg transition
+          "
+        >
+          Получить доступ
+        </button>
+      </div>
+    </div>
 
-        {/* ================= CONTENT ================= */}
+    <div className="absolute top-[65px] right-[-15px] md:top-[80px] md:right-[-50px] z-20">
+      <img
+        src="/images/girl.png"
+        alt="girl"
+        className="w-[260px] min-[359px]:w-[300px] md:w-[700px] h-auto select-none pointer-events-none"
+      />
+    </div>
 
-
-          <div className="relative z-20 px-[16px] md:px-[100px] pt-[30px] md:pt-[120px]">
-  {/* Добавляем w-full или проценты для мобилки, чтобы текст не растягивался до картинки */}
-  <div className="max-w-[650px] w-full md:w-auto relative z-30"> 
-    <h1
-      className="
-        font-inter font-bold text-white
-        text-[24px] md:text-[54px]
-        leading-tight
-        /* Ограничиваем ширину самого заголовка на мобилке, чтобы не перекрывал девочку */
-        max-w-[80%] md:max-w-none 
-      "
-    >
-      Единая платформа для управления командой
-    </h1>
-
-    <p
-      className="
-        font-inter text-white/90
-        text-[12px] md:text-[18px]
-        mt-4 md:mt-5
-        leading-relaxed
-        /* Ограничиваем ширину описания */
-        max-w-[75%] md:max-w-none
-      "
-    >
-      Business.talim - платформа для автоматизации HR-процессов, оценки
-      компетенций и развития сотрудников, обучения команд. Всё, что 
-      нужно вашей команде, в одном месте.
-    </p>
-
-    <button
-      onClick={handleRedirect}
-      className="
-        mt-6 md:mt-10 /* Увеличил mt на мобилке, чтобы кнопка не прилипала */
-        px-[15px] py-[8px] md:px-[43px] md:py-[12px]
-        bg-[#9333EA] hover:bg-[#7E22CE]
-        text-white text-[16px] md:text-[20px]
-        font-bold rounded-[8px]
-        shadow-lg transition
-      "
-    >
-      Получить доступ
-    </button>
+    <div className="pointer-events-none absolute inset-0 z-10">
+      <div className="absolute top-[40px] left-[200px] w-[180px] h-[650px] bg-gradient-to-b from-white/30 to-transparent rounded-[100px] rotate-[-40deg] opacity-30" />
+      <div className="absolute top-[40px] left-[760px] w-[180px] h-[650px] bg-gradient-to-b from-white/30 to-transparent rounded-[100px] rotate-[-40deg] opacity-20" />
+    </div>
   </div>
-</div>
 
-        <div
-        className="
-          absolute
-          top-[50px] right-[20px] 
-          
-          md:top-[-10px] md:right-[-100px] 
-          
-          z-0 block
-        "
-      >
-        <img
-          src="/images/girl.png"
-          alt="girl"
-          className="w-[300px] md:w-[850px] h-auto select-none pointer-events-none"
-        />
-      </div>
-
-        {/* ================= DECOR LINES ================= */}
-        <div className="pointer-events-none absolute inset-0 z-10">
-          <div className="absolute top-[40px] left-[200px]
-                          w-[180px] h-[650px]
-                          bg-gradient-to-b from-white/30 to-transparent
-                          rounded-[100px] rotate-[-40deg] opacity-30" />
-
-          <div className="absolute top-[40px] left-[760px]
-                          w-[180px] h-[650px]
-                          bg-gradient-to-b from-white/30 to-transparent
-                          rounded-[100px] rotate-[-40deg] opacity-20" />
-        </div>
-      </div>
-
-      {/* ================= BOTTOM CURVE ================= */}
-      <div
-      className="
-        absolute left-1/2 -translate-x-1/2 bg-[#F0FFF1] z-30
-        bottom-[-440px] md:bottom-[-620px]
-        w-[900px] md:w-[2500px]
-        h-[520px] md:h-[700px]
-      "
-      style={{ borderRadius: '100% 100% 0 0' }}
-    />
-
-
-        
-    </section>
+  <div
+    className="
+      absolute left-1/2 -translate-x-1/2 bg-[#F0FFF1] 
+      z-30
+      /* Опускаем дугу ниже на совсем маленьких экранах */
+      bottom-[-485px] min-[359px]:bottom-[-460px] md:bottom-[-620px]
+      w-[1200px] md:w-[2500px] h-[520px] md:h-[700px]
+    "
+    style={{ borderRadius: '100% 100% 0 0' }}
+  />
+</section>
   );
 };
 
@@ -309,7 +259,6 @@ const Problem = () => {
 
     <section className="relative w-full py-20 md:py-32 bg-[#F0FFF1] min-h-[900px]">
 
-  {/* ===== ФОН (ЦИЛИНДРЫ) ===== */}
   <div className="absolute inset-0 pointer-events-none z-0 hidden md:block">
 
     <div className="absolute w-[180px] h-[620px] rounded-[150px] rotate-[-40deg]
@@ -326,11 +275,9 @@ const Problem = () => {
                     bottom-[-220px] left-[0%]" />
   </div>
 
-  {/* ===== КОНТЕНТ ===== */}
   <div className="relative z-10 max-w-[1440px] mx-auto px-2 sm:px-4 md:px-20">
 
 
-    {/* Заголовок + описание */}
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-24">
       <h2
         className="
@@ -360,7 +307,6 @@ const Problem = () => {
 
     </div>
 
-    {/* Карточки */}
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {cards.map((card) => (
         <div
@@ -414,42 +360,38 @@ const Karusel = () => {
   return (
     <section className="relative py-32 bg-[#F0FFF1] overflow-hidden">
       
-      {/* ===== Заголовок ===== */}
       <div className="max-w-[1440px] mx-auto px-4 md:px-[120px] mb-20">
-
-        <h2
-          className="
-            font-enthalpy uppercase text-[#1A1A1A]
-            text-[clamp(48px,6vw,76px)]
-            leading-[1.0]
-          "
-        >
+        <h2 className="font-enthalpy uppercase text-[#1A1A1A] text-[clamp(48px,6vw,76px)] leading-[1.0]">
           Все для команды в одном месте
         </h2>
       </div>
 
-      {/* ===== Карусель ===== */}
-      <div className="relative overflow-hidden pl-0 md:pl-[85px] carousel-overflow-container group">
-      <div className="animate-infinite-scroll flex gap-8 w-max group-hover:[animation-play-state:paused]">
-
+      <div className="carousel-overflow-container relative">
+        <div 
+          className="
+            flex gap-8 w-max
+            /* Мобилка: скролл пальцем */
+            overflow-x-auto snap-x snap-mandatory no-scrollbar px-4
+            /* ПК (md): отключаем overflow и запускаем анимацию */
+            md:overflow-visible md:px-[85px] md:animate-infinite-scroll
+          "
+        >
           {[...allFeaturesData, ...allFeaturesData].map((item, idx) => (
             <div
-            key={idx}
-            className="
-              relative
-              w-[100vw] h-[420px]
-              sm:w-[360px] sm:h-[400px]
-              md:w-[628px] md:h-[440px]
-
-              rounded-[28px]
-              overflow-hidden
-              flex-shrink-0
-              snap-start
-              group
-            "
-          >
-
-              {/* Фон */}
+              key={idx}
+              className="
+                relative
+                w-[85vw] h-[420px] 
+                sm:w-[360px] sm:h-[400px]
+                md:w-[628px] md:h-[440px]
+                rounded-[28px]
+                overflow-hidden
+                flex-shrink-0
+                snap-center
+                group
+                cursor-pointer
+              "
+            >
               <img
                 src={item.img}
                 alt={item.title}
@@ -458,53 +400,21 @@ const Karusel = () => {
                   w-full h-full
                   object-cover
                   transition-transform duration-700
-                  group-hover:scale-105
+                  group-hover:scale-110 
                 "
               />
 
-              {/* Затемнение */}
-              <div
-              className="
-                absolute inset-0
-                bg-gradient-to-t
-                from-black/60 via-black/25 to-transparent
-              "
-            />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent" />
 
-              {/* Заголовок */}
-              <div className="relative z-10 p-10">
-                <h3
-                className="
-                  font-inter font-semibold
-                  text-white
-                  text-[22px] sm:text-[26px] md:text-[32px]
-                  leading-[1.25]
-                  max-w-[90%] md:max-w-[360px]
-                "
-              >
-
+              <div className="relative z-10 p-6 md:p-10">
+                <h3 className="font-inter font-semibold text-white text-[22px] sm:text-[26px] md:text-[32px] leading-[1.25] max-w-[90%] md:max-w-[360px]">
                   {item.title}
                 </h3>
               </div>
 
-              {/* Нижняя плашка */}
               {item.text && (
-                <div
-                  className="
-                    absolute bottom-0 left-0 w-full
-                    bg-white/30 backdrop-blur-md
-                    px-8 py-10
-                    rounded-b-[28px]
-                  "
-                >
-                  <p
-                    className="
-                      font-inter text-white/90
-                      text-[16px] leading-relaxed
-                      font-light
-                      max-w-[520px]
-                    "
-                  >
+                <div className="absolute bottom-0 left-0 w-full bg-white/30 backdrop-blur-md px-6 py-8 md:px-8 md:py-10 rounded-b-[28px]">
+                  <p className="font-inter text-white/90 text-[14px] md:text-[16px] leading-relaxed font-light max-w-[520px]">
                     {item.text}
                   </p>
                 </div>
@@ -635,7 +545,6 @@ const ReviewCard = ({ r }) => {
         overflow-hidden
       "
     >
-      {/* КРУГИ ДЛЯ ДЕКОРА */}
       <div className="absolute top-0 right-0 w-[140px] h-[140px] md:w-[250px] md:h-[250px] overflow-hidden pointer-events-none z-0">
         {[...Array(8)].map((_, i) => (
           <div
@@ -652,7 +561,6 @@ const ReviewCard = ({ r }) => {
         ))}
       </div>
 
-      {/* ЛЕВАЯ ЧАСТЬ (ТОЛЬКО ДЕСКТОП) */}
       <div className="hidden md:flex flex-col w-[300px] flex-shrink-0 z-10">
         <div className="w-[300px] h-[360px] rounded-[32px] overflow-hidden">
           <img
@@ -667,7 +575,6 @@ const ReviewCard = ({ r }) => {
         </div>
       </div>
 
-      {/* ПРАВАЯ ЧАСТЬ (ТЕКСТОВЫЙ БЛОК) */}
       <div
         className="
           relative
@@ -697,9 +604,7 @@ const ReviewCard = ({ r }) => {
         </p>
       </div>
 
-      {/* МОБИЛЬНАЯ ВЕРСИЯ АВТОРА (АБСОЛЮТНОЕ ФОТО + ИМЯ) */}
       <div className="md:hidden">
-        {/* Фотография: позиционируется через r.photoStyles */}
         <div className={`absolute ${r.photoStyles ? r.photoStyles.replace('z-10', 'z-30') : 'bottom-0 left-0'} pointer-events-none`}>
           <img
             src={r.imageMobile}
@@ -708,7 +613,6 @@ const ReviewCard = ({ r }) => {
           />
         </div>
         
-        {/* Имя и роль для мобилки */}
         <div className="relative z-40 text-right mt-6 pr-2">
           <div className="text-[16px] font-bold text-[#111827] leading-tight">
             {r.name}
@@ -721,35 +625,38 @@ const ReviewCard = ({ r }) => {
     </div>
   );
 };  
-/* ===================== SECTION ===================== */
 const Otz = () => {
   return (
     <section className="py-20 md:py-32 bg-white overflow-hidden z-10">
-
-      {/* Заголовок */}
       <div className="px-4 md:px-20 mb-14 md:mb-20 max-w-[1440px] mx-auto flex flex-col md:flex-row md:justify-between md:items-end gap-4">
         <h2 className="font-enthalpy uppercase text-[42px] md:text-[80px] leading-none">
           Отзывы
         </h2>
-
         <p className="text-[#7A7A7A] text-[14px] md:text-[16px] max-w-[320px] md:text-right">
           Что говорят компании, которые уже трансформировали свои процессы
         </p>
       </div>
 
-      {/* КАРУСЕЛЬ — ВОТ ЕЁ НЕ ХВАТАЛО */}
-      <div className="overflow-hidden">
-        <div className="animate-reviews flex gap-6 md:gap-8 px-4 md:px-20">
+      <div className="reviews-overflow-container relative">
+        <div 
+          className="
+            flex gap-6 md:gap-8 
+            /* Мобилка: скролл пальцем */
+            overflow-x-auto snap-x snap-mandatory no-scrollbar px-4
+            /* ПК: отключаем скролл, включаем анимацию из CSS */
+            md:overflow-visible md:px-20 md:animate-reviews
+          "
+        >
           {[...reviewsData, ...reviewsData].map((r, idx) => (
-            <ReviewCard key={idx} r={r} />
+            <div key={idx} className="snap-center flex-shrink-0">
+               <ReviewCard r={r} />
+            </div>
           ))}
         </div>
       </div>
-
     </section>
   );
 };
-
 
 
 
@@ -760,7 +667,6 @@ const Service = ({ cards }) => {
     <section className="bg-white font-inter pt-20 md:pt-[120px] pb-20">
       <div className="px-6 md:px-[110px] max-w-[1440px] mx-auto">
         
-        {/* ===== Header ===== */}
         <div className="flex flex-col lg:flex-row justify-between items-start gap-8">
           <h2 className="font-enthalpy text-5xl md:text-[86px] uppercase leading-[0.85] tracking-tight text-[#1A1A1A]">
             О сервисе
@@ -780,11 +686,9 @@ const Service = ({ cards }) => {
           </div>
         </div>
 
-        {/* ===== Grid System ===== */}
         <div className="mt-12 md:mt-[80px]">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-[40px]">
             
-            {/* ===== Featured Large Card (Item 0) ===== */}
             <div
               className="lg:col-span-1 lg:row-span-2 group border-2 border-[#6B23B7] rounded-[16px] px-6 py-8 flex flex-col bg-white transition-all duration-300 hover:bg-[#6B23B7] overflow-hidden"
             >
@@ -811,7 +715,6 @@ const Service = ({ cards }) => {
               )}
             </div>
 
-            {/* ===== Smaller Cards (Item 1 to N) ===== */}
             {card.slice(1).map((item, idx) => (
               <div
                 key={idx}
@@ -841,12 +744,10 @@ const Service = ({ cards }) => {
 const Footer = () => {
   return (
     <footer className="bg-[#111] text-white pt-32 pb-16 px-8 md:px-[10%] relative overflow-hidden">
-      {/* Изгиб сверху (Кривая линия) */}
       <div className="absolute top-0 left-0 w-full h-24 bg-white rounded-b-[100%] scale-x-110"></div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
         
-        {/* О продукте */}
         <div className="flex flex-col gap-6">
           <h4 className="font-bold text-lg">О продукте</h4>
           <p className="text-gray-400 text-sm leading-relaxed max-w-[240px]">
@@ -871,7 +772,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Продукт */}
         <div className="flex flex-col gap-4">
           <h4 className="font-bold text-lg">Продукт</h4>
           <nav className="flex flex-col gap-3 text-sm text-gray-400">
@@ -882,7 +782,6 @@ const Footer = () => {
           </nav>
         </div>
 
-        {/* Ресурсы */}
         <div className="flex flex-col gap-4">
           <h4 className="font-bold text-lg">Ресурсы</h4>
           <nav className="flex flex-col gap-3 text-sm text-gray-400">
@@ -893,7 +792,6 @@ const Footer = () => {
           </nav>
         </div>
 
-        {/* Контакты */}
         <div className="flex flex-col gap-4">
           <h4 className="font-bold text-lg">Контакты</h4>
           <div className="text-sm text-gray-400 flex flex-col gap-3">
@@ -907,7 +805,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Копирайт */}
       <div className="mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-gray-600 uppercase tracking-[0.3em]">
         © {new Date().getFullYear()} talim business. all rights reserved.
       </div>
