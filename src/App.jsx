@@ -1,5 +1,8 @@
 import { Star } from "lucide-react";
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+
+
+
 const card = [
     { 
       iconImg: '/icons/GitPullRequest.svg',
@@ -8,7 +11,7 @@ const card = [
       img: '/images/unsplash_uIH_I26YOjU.png'
     },
     { 
-      iconImg: '/icons/Button.svg',
+      iconImg: '/icons/button.svg',
       title: 'Подбор и рекрутмент',
       text: 'Подбор и рекрутмент (CRM): сбор кандидатов в единую воронку, работа со статусами, комментариями и задачами по кандидатам.'
     },
@@ -378,7 +381,30 @@ const Problem = () => {
 
     );
 }
+
 const Karusel = () => {
+  const scrollRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    setStartX(e.pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => setIsDragging(false);
+  const handleMouseUp = () => setIsDragging(false);
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 2; 
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
   return (
     <section className="relative py-32 bg-[#F0FFF1] overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 md:px-[120px] mb-20">
@@ -387,26 +413,35 @@ const Karusel = () => {
         </h2>
       </div>
 
-      <div className="carousel-overflow-container no-scrollbar">
-        <div className="flex gap-8 w-max md:animate-infinite-scroll px-4 md:px-[85px]">
-          {[...allFeaturesData, ...allFeaturesData].map((item, idx) => (
+      <div 
+        ref={scrollRef}
+        onMouseDown={handleMouseDown}
+        onMouseLeave={handleMouseLeave}
+        onMouseUp={handleMouseUp}
+        onMouseMove={handleMouseMove}
+        className={`carousel-overflow-container no-scrollbar ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      >
+        <div className={`flex gap-8 w-max px-4 md:px-[85px] ${isDragging ? 'pause-animation' : 'md:animate-infinite-scroll'}`}>
+          {/* Тройной массив для бесконечного цикла */}
+          {[...allFeaturesData, ...allFeaturesData, ...allFeaturesData].map((item, idx) => (
             <div
               key={idx}
-              className="relative w-[85vw] h-[420px] sm:w-[360px] sm:h-[400px] md:w-[628px] md:h-[440px] rounded-[28px] overflow-hidden flex-shrink-0 group cursor-pointer"
+              className="relative w-[85vw] h-[420px] sm:w-[360px] sm:h-[400px] md:w-[628px] md:h-[440px] rounded-[28px] overflow-hidden flex-shrink-0 group select-none"
             >
               <img
                 src={item.img}
                 alt={item.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                draggable="false"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 pointer-events-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent" />
-              <div className="relative z-10 p-6 md:p-10">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent pointer-events-none" />
+              <div className="relative z-10 p-6 md:p-10 pointer-events-none">
                 <h3 className="font-inter font-semibold text-white text-[22px] sm:text-[26px] md:text-[32px] leading-[1.25] max-w-[90%] md:max-w-[360px]">
                   {item.title}
                 </h3>
               </div>
               {item.text && (
-                <div className="absolute bottom-0 left-0 w-full bg-white/30 backdrop-blur-md px-6 py-8 md:px-8 md:py-10 rounded-b-[28px]">
+                <div className="absolute bottom-0 left-0 w-full bg-white/30 backdrop-blur-md px-6 py-8 md:px-8 md:py-10 rounded-b-[28px] pointer-events-none">
                   <p className="font-inter text-white/90 text-[14px] md:text-[16px] leading-relaxed font-light max-w-[520px]">
                     {item.text}
                   </p>
@@ -522,7 +557,7 @@ const Start = () => {
 };
 
 
-const ReviewCard = ({ r }) => {
+const ReviewCard = ({ r, isDragging }) => {
   return (
     <div
       className="
@@ -536,8 +571,11 @@ const ReviewCard = ({ r }) => {
         p-4 md:p-8
         flex flex-col md:flex-row
         overflow-hidden
+        select-none
+        snap-center
       "
     >
+      {/* Декоративные круги */}
       <div className="absolute top-0 right-0 w-[140px] h-[140px] md:w-[250px] md:h-[250px] overflow-hidden pointer-events-none z-0">
         {[...Array(8)].map((_, i) => (
           <div
@@ -554,11 +592,13 @@ const ReviewCard = ({ r }) => {
         ))}
       </div>
 
-      <div className="hidden md:flex flex-col w-[300px] flex-shrink-0 z-10">
+      {/* Левая часть (Фото на десктопе) */}
+      <div className="hidden md:flex flex-col w-[300px] flex-shrink-0 z-10 pointer-events-none">
         <div className="w-[300px] h-[360px] rounded-[32px] overflow-hidden">
           <img
             src={r.imageDesktop}
             alt={r.name}
+            draggable="false"
             className="w-full h-full object-cover"
           />
         </div>
@@ -568,6 +608,7 @@ const ReviewCard = ({ r }) => {
         </div>
       </div>
 
+      {/* Правая часть (Текст отзыва) */}
       <div
         className="
           relative
@@ -580,11 +621,13 @@ const ReviewCard = ({ r }) => {
           p-5 pb-28 md:p-12
           flex flex-col
           bg-white/50 backdrop-blur-[1px] md:bg-transparent
+          pointer-events-none
         "
       >
         <img
           src="/images/Vector.png"
           alt="quotes"
+          draggable="false"
           className="absolute top-4 right-4 w-[32px] md:w-[56px] opacity-90"
         />
 
@@ -597,11 +640,13 @@ const ReviewCard = ({ r }) => {
         </p>
       </div>
 
-      <div className="md:hidden">
-        <div className={`absolute ${r.photoStyles ? r.photoStyles.replace('z-10', 'z-30') : 'bottom-0 left-0'} pointer-events-none`}>
+      {/* Мобильная версия (Фото и имя) */}
+      <div className="md:hidden pointer-events-none">
+        <div className={`absolute ${r.photoStyles ? r.photoStyles.replace('z-10', 'z-30') : 'bottom-0 left-0'}`}>
           <img
             src={r.imageMobile}
             alt={r.name}
+            draggable="false"
             className="w-full h-auto object-contain"
           />
         </div>
@@ -617,8 +662,31 @@ const ReviewCard = ({ r }) => {
       </div>
     </div>
   );
-};  
+};
+
 const Otz = () => {
+  const scrollRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    setStartX(e.pageX - scrollRef.current.offsetLeft);
+    setScrollLeft(scrollRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => setIsDragging(false);
+  const handleMouseUp = () => setIsDragging(false);
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 2; 
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
   return (
     <section className="py-20 md:py-32 bg-white overflow-hidden z-10">
       <div className="px-4 md:px-20 mb-14 md:mb-20 max-w-[1440px] mx-auto flex flex-col md:flex-row md:justify-between md:items-end gap-4">
@@ -630,11 +698,18 @@ const Otz = () => {
         </p>
       </div>
 
-      <div className="reviews-overflow-container no-scrollbar">
-        <div className="flex gap-6 md:gap-8 w-max md:animate-reviews px-4 md:px-20">
-          {[...reviewsData, ...reviewsData].map((r, idx) => (
-            <div key={idx} className="flex-shrink-0">
-               <ReviewCard r={r} />
+      <div 
+        ref={scrollRef}
+        onMouseDown={handleMouseDown}
+        onMouseLeave={handleMouseLeave}
+        onMouseUp={handleMouseUp}
+        onMouseMove={handleMouseMove}
+        className={`reviews-overflow-container no-scrollbar ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+      >
+        <div className={`flex gap-6 md:gap-8 w-max px-4 md:px-20 ${isDragging ? 'pause-animation' : 'md:animate-reviews'}`}>
+          {[...reviewsData, ...reviewsData, ...reviewsData].map((r, idx) => (
+            <div key={idx} className="flex-shrink-0 select-none">
+              <ReviewCard r={r} isDragging={isDragging} />
             </div>
           ))}
         </div>
@@ -642,7 +717,6 @@ const Otz = () => {
     </section>
   );
 };
-
 
 
 
@@ -678,7 +752,7 @@ const Service = ({ cards }) => {
               className="lg:col-span-1 lg:row-span-2 group border-2 border-[#6B23B7] rounded-[16px] px-6 py-8 flex flex-col bg-white transition-all duration-300 hover:bg-[#6B23B7] overflow-hidden"
             >
               <div className="flex-1">
-                <div className="w-12 h-12 rounded-xl bg-[#F4F4F5] flex items-center justify-center mb-8 transition-colors duration-300 group-hover:bg-[#4E148F]">
+                <div>
                   <img src={card[0].iconImg} alt="" className="w-6 h-6" />
                 </div>
 
@@ -705,9 +779,23 @@ const Service = ({ cards }) => {
                 key={idx}
                 className="group border-2 border-[#6B23B7] rounded-[16px] px-6 py-8 flex flex-col bg-white transition-all duration-300 hover:bg-[#6B23B7] min-h-[300px]"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#F4F4F5] flex items-center justify-center mb-6 group-hover:bg-[#4E148F]">
-                  <img src={item.iconImg} alt="" className="w-6 h-6" />
-                </div>
+                <div
+                className="
+                  w-12 h-12 rounded-xl
+                  bg-[#F4F4F5]
+                  flex items-center justify-center
+                  mb-6
+                  transition-colors
+                  group-hover:bg-[#4E148F]
+                "
+              >
+                <img
+                  src={item.iconImg}
+                  alt=""
+                  className="w-6 h-6 group-hover:invert"
+                />
+              </div>
+
 
                 <h3 className="text-2xl md:text-[28px] font-bold leading-tight mb-4 text-[#1A1A1A] group-hover:text-white">
                   {item.title}
